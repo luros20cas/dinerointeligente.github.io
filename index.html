@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DineroInteligente.es — Educación financiera práctica y honesta para personas reales. Ahorro, inversión, presupuesto y libertad financiera.">
+<title>DineroInteligente.es | Finanzas personales para todos</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--v:#1D9E75;--vo:#0F6E56;--vc:#E1F5EE;--txt:#1a1a1a;--txt2:#555;--gris:#f7f7f5;--borde:#e8e8e4;--r:10px}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--txt);line-height:1.7;font-size:16px;background:#fff}
+a{color:inherit;text-decoration:none}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;line-height:1.2}
+h2{font-size:clamp(1.3rem,3vw,2rem);font-weight:700;margin-bottom:10px}
+h3{font-size:1.1rem;font-weight:600;margin-bottom:6px}
+p{margin-bottom:0}
+.btn{display:inline-block;background:var(--v);color:#fff;padding:12px 28px;border-radius:8px;font-weight:600;cursor:pointer;border:none;font-size:.95rem;transition:background .2s}
+.btn:hover{background:var(--vo)}
+.btn-out{background:transparent;border:2px solid var(--v);color:var(--v)}
+.btn-out:hover{background:var(--v);color:#fff}
+.tag{display:inline-block;background:var(--vc);color:var(--vo);font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;letter-spacing:.4px;text-transform:uppercase}
+.container{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 20px}
+.sec-tit{text-align:center;margin-bottom:44px}
+.sec-tit p{color:var(--txt2);max-width:540px;margin:10px auto 0;font-size:.97rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:#fff;border-radius:var(--r);padding:24px;border:1px solid var(--borde);transition:box-shadow .2s}
+.card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08)}
+nav{background:#fff;border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:100}
+.nav-w{max-width:1300px;margin:0 auto;padding:0 20px;display:flex;align-items:center;height:56px;gap:12px;flex-wrap:nowrap}
+.logo{font-weight:800;font-size:1rem;color:var(--vo);white-space:nowrap;flex-shrink:0}
+.logo span{color:var(--v)}
+.nav-links{display:flex;gap:0px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{font-size:.75rem;color:var(--txt2);padding:4px 7px;border-radius:6px;transition:background .15s,color .15s;white-space:nowrap;cursor:pointer}
+.nav-links a:hover{background:var(--vc);color:var(--vo);font-weight:600}
+.nav-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.lang-btn{display:flex;align-items:center;gap:4px;background:var(--gris);border:1px solid var(--borde);border-radius:20px;padding:4px 10px;cursor:pointer;font-size:.75rem;font-weight:600;color:var(--txt2);transition:all .2s;white-space:nowrap}
+.lang-btn:hover{background:var(--vc);color:var(--vo);border-color:var(--v)}
+.nav-cta{white-space:nowrap;padding:6px 12px;font-size:.75rem}
+#hero{background:linear-gradient(135deg,#0a5c47 0%,#1D9E75 55%,#2d7fd4 100%);color:#fff;padding:80px 20px;text-align:center}
+#hero .sub{font-size:1.05rem;opacity:.88;max-width:580px;margin:18px auto 36px}
+#hero .pills{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:44px}
+#hero .pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);padding:6px 16px;border-radius:20px;font-size:.83rem}
+.seccion-alt{background:var(--gris)}
+.bc{background:#fff;border:1px solid var(--borde);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.bc:hover{transform:translateY(-3px);box-shadow:0 6px 22px rgba(0,0,0,.1)}
+.bc-thumb{height:100px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.bc-body{padding:18px}
+.bc-cat{font-size:.7rem;font-weight:700;color:var(--v);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.bc-body h3{font-size:.97rem;line-height:1.4;margin-bottom:6px;font-weight:600}
+.bc-body p{font-size:.83rem;color:var(--txt2);line-height:1.55}
+.leer{display:inline-block;margin-top:10px;font-size:.82rem;color:var(--v);font-weight:600}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.calc-box{background:#fff;border:1px solid var(--borde);border-radius:var(--r);padding:32px}
+.cr{display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.cr label{font-size:.88rem;color:var(--txt2);min-width:210px}
+.cr input[type=range]{flex:1;min-width:120px}
+.cv{font-size:.92rem;font-weight:600;min-width:76px;text-align:right}
+.cres{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:22px;padding-top:22px;border-top:1px solid var(--borde)}
+.cm{background:var(--gris);border-radius:8px;padding:14px;text-align:center}
+.cm strong{display:block;font-size:1.3rem;font-weight:700;color:var(--vo)}
+.cm span{font-size:.78rem;color:var(--txt2)}
+#ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;overflow-y:auto;padding:20px 16px}
+#ov.open{display:block}
+#mod{max-width:760px;margin:0 auto;background:#fff;border-radius:14px;padding:44px 40px;position:relative}
+#mcl{position:absolute;top:16px;right:20px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#999;line-height:1}
+#mcl:hover{color:#222}
+#mod .m-cat{display:inline-block;margin-bottom:12px}
+#mod h1{font-size:clamp(1.3rem,3vw,1.8rem);margin-bottom:6px;line-height:1.3}
+#mod .m-meta{font-size:.82rem;color:#999;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--borde)}
+#mod h2{font-size:1.15rem;margin:28px 0 8px;color:var(--vo)}
+#mod h3{font-size:1rem;margin:18px 0 5px}
+#mod p{color:var(--txt2);margin-bottom:12px;font-size:.95rem;line-height:1.75}
+#mod ul,#mod ol{padding-left:20px;color:var(--txt2);margin-bottom:12px;font-size:.93rem}
+#mod li{margin-bottom:5px}
+#mod table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.88rem}
+#mod th{background:var(--vc);color:var(--vo);padding:9px 12px;text-align:left;font-weight:600}
+#mod td{padding:8px 12px;border-bottom:1px solid var(--borde)}
+#mod .m-foot{margin-top:28px;padding-top:16px;border-top:1px solid var(--borde);font-size:.85rem;color:#999;font-style:italic}
+#pag{display:none;position:fixed;inset:0;background:#fff;z-index:300;overflow-y:auto}
+#pag.open{display:block}
+.pag-nav{background:var(--gris);border-bottom:1px solid var(--borde);padding:14px 20px;display:flex;align-items:center;gap:16px}
+.pag-nav button{background:none;border:none;cursor:pointer;color:var(--v);font-size:.9rem;font-weight:600}
+.pag-content{max-width:760px;margin:0 auto;padding:48px 24px}
+.pag-content h1{font-size:1.8rem;margin-bottom:8px}
+.pag-content .meta{font-size:.83rem;color:#999;margin-bottom:32px}
+.pag-content h2{font-size:1.2rem;margin:28px 0 8px;color:var(--vo)}
+.pag-content p{color:var(--txt2);margin-bottom:14px;font-size:.95rem;line-height:1.75}
+.pag-content ul{padding-left:20px;color:var(--txt2);margin-bottom:14px;font-size:.93rem}
+.pag-content li{margin-bottom:6px}
+.pag-content a{color:var(--v);text-decoration:underline}
+.author-card{display:flex;gap:20px;align-items:flex-start;background:var(--gris);border-radius:var(--r);padding:24px;margin:24px 0}
+.author-av{min-width:64px;height:64px;border-radius:50%;background:var(--v);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:700}
+.contact-form{background:var(--gris);border-radius:var(--r);padding:28px}
+.cf-field{margin-bottom:16px}
+.cf-field label{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px;color:var(--txt2)}
+.cf-field input,.cf-field textarea,.cf-field select{width:100%;padding:10px 14px;border:1px solid var(--borde);border-radius:7px;font-family:inherit;font-size:.93rem;color:var(--txt);background:#fff}
+.cf-field textarea{min-height:120px;resize:vertical}
+.faq-item{border-bottom:1px solid var(--borde);padding:18px 0}
+.faq-q{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:.97rem}
+.faq-q span:last-child{font-size:1.1rem;color:var(--v);margin-left:12px}
+.faq-a{color:var(--txt2);font-size:.93rem;margin-top:8px;display:none;line-height:1.65}
+.faq-a.open{display:block}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.cat-card{background:#fff;border:1px solid var(--borde);border-radius:var(--r);padding:20px 16px;text-align:center;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.cat-card:hover{border-color:var(--v);box-shadow:0 2px 12px rgba(29,158,117,.12)}
+.cat-card .ico{font-size:1.8rem;margin-bottom:8px}
+.cat-card strong{display:block;font-size:.9rem}
+.cat-card span{font-size:.78rem;color:var(--txt2)}
+footer{background:#111;color:#aaa;padding:48px 20px 28px}
+.foot-grid{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;margin-bottom:36px}
+.foot-col strong{display:block;color:#fff;font-size:.95rem;margin-bottom:14px}
+.foot-col a{display:block;font-size:.85rem;color:#999;margin-bottom:8px;cursor:pointer;transition:color .15s}
+.foot-col a:hover{color:#fff}
+.foot-col p{font-size:.83rem;line-height:1.6}
+.foot-bot{max-width:1040px;margin:0 auto;border-top:1px solid #2a2a2a;padding-top:20px;font-size:.8rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.foot-legal{display:flex;gap:16px;flex-wrap:wrap}
+.foot-legal a{color:#888;font-size:.8rem;cursor:pointer}
+.foot-legal a:hover{color:#fff}
+.aviso{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:14px 18px;font-size:.83rem;color:#5a4a00;margin:20px 0}
+.nivel{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:8px;margin-bottom:12px;border:1px solid var(--borde)}
+.nivel-badge{padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:600;white-space:nowrap}
+.n-i{background:#E1F5EE;color:#0F6E56}.n-m{background:#E6F1FB;color:#0C447C}.n-a{background:#FAEEDA;color:#633806}
+.recurso{display:flex;align-items:center;gap:16px;padding:16px 20px;background:#fff;border-radius:8px;border:1px solid var(--borde);margin-bottom:10px;transition:border-color .2s}
+.recurso:hover{border-color:var(--v)}
+.badge-free{margin-left:auto;background:var(--vc);color:var(--vo);font-size:.75rem;font-weight:600;padding:3px 10px;border-radius:12px}
+html{scroll-behavior:smooth}
+@media(max-width:640px){.nav-links{display:none}#mod{padding:28px 18px}.nav-cta{display:none}}
+</style>
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;color:#ddd;z-index:9999;padding:20px 24px;box-shadow:0 -4px 24px rgba(0,0,0,.3)">
+  <div style="max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+    <div style="flex:1;min-width:260px">
+      <strong id="ck-title" style="color:#fff;display:block;margin-bottom:6px">🍪 Usamos cookies</strong>
+      <p id="ck-text" style="font-size:.83rem;line-height:1.55;margin:0"></p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0">
+      <button id="ck-reject" onclick="rechazarCookies()" style="background:transparent;border:1px solid #555;color:#ccc;padding:9px 18px;border-radius:7px;cursor:pointer;font-size:.83rem;font-family:inherit"></button>
+      <button id="ck-config" onclick="abrirConfigCookies()" style="background:transparent;border:1px solid #888;color:#fff;padding:9px 18px;border-radius:7px;cursor:pointer;font-size:.83rem;font-family:inherit"></button>
+      <button id="ck-accept" onclick="aceptarCookies()" style="background:#1D9E75;border:none;color:#fff;padding:9px 22px;border-radius:7px;cursor:pointer;font-size:.83rem;font-weight:600;font-family:inherit"></button>
+    </div>
+  </div>
+</div>
+
+<!-- COOKIE CONFIG -->
+<div id="cookie-config" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10000;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:14px;padding:32px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto">
+    <h2 id="cc-title" style="font-size:1.2rem;margin-bottom:6px"></h2>
+    <p id="cc-sub" style="font-size:.85rem;color:#666;margin-bottom:24px"></p>
+    <div style="border:1px solid #eee;border-radius:8px;overflow:hidden;margin-bottom:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#f9f9f9">
+        <div><strong id="cc-ess" style="font-size:.9rem"></strong><p id="cc-ess-sub" style="font-size:.78rem;color:#888;margin:3px 0 0"></p></div>
+        <div style="background:#1D9E75;color:#fff;font-size:.75rem;padding:3px 10px;border-radius:12px;font-weight:600" id="cc-always"></div>
+      </div>
+    </div>
+    <div style="border:1px solid #eee;border-radius:8px;overflow:hidden;margin-bottom:12px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px">
+        <div><strong id="cc-ana" style="font-size:.9rem"></strong><p id="cc-ana-sub" style="font-size:.78rem;color:#888;margin:3px 0 0"></p></div>
+        <span onclick="toggleSwitch('ck-analytics')" id="sw-analytics" style="min-width:44px;height:24px;border-radius:24px;background:#ccc;cursor:pointer;display:block;transition:.3s"></span>
+      </div>
+    </div>
+    <div style="border:1px solid #eee;border-radius:8px;overflow:hidden;margin-bottom:24px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px">
+        <div><strong id="cc-ads" style="font-size:.9rem"></strong><p id="cc-ads-sub" style="font-size:.78rem;color:#888;margin:3px 0 0"></p></div>
+        <span onclick="toggleSwitch('ck-ads')" id="sw-ads" style="min-width:44px;height:24px;border-radius:24px;background:#ccc;cursor:pointer;display:block;transition:.3s"></span>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button id="cc-cancel" onclick="cerrarConfigCookies()" style="background:transparent;border:1px solid #ddd;padding:9px 18px;border-radius:7px;cursor:pointer;font-size:.85rem;font-family:inherit"></button>
+      <button id="cc-save" onclick="guardarConfigCookies()" style="background:#1D9E75;border:none;color:#fff;padding:9px 22px;border-radius:7px;cursor:pointer;font-size:.85rem;font-weight:600;font-family:inherit"></button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ARTÍCULO -->
+<div id="ov">
+  <div id="mod">
+    <button id="mcl" onclick="cerrarArt()">✕</button>
+    <div id="mcon"></div>
+  </div>
+</div>
+
+<!-- PÁGINAS INTERNAS -->
+<div id="pag">
+  <div class="pag-nav"><button onclick="cerrarPag()" id="pag-back">← Volver</button></div>
+  <div class="pag-content" id="pagcon"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-w">
+    <div class="logo">💰 Dinero<span>Inteligente</span></div>
+    <div style="position:relative;flex:0 0 200px">
+      <input type="text" id="nav-search" oninput="buscarGlobal()" style="width:100%;padding:6px 28px 6px 12px;border:1.5px solid var(--borde);border-radius:20px;font-size:.78rem;font-family:inherit;color:var(--txt);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--v)';mostrarPanel()" onblur="setTimeout(ocultarPanel,200)">
+      <button onclick="document.getElementById('nav-search').value='';ocultarPanel()" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#bbb;font-size:.9rem">✕</button>
+      <div id="search-panel" style="display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border:1.5px solid var(--borde);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.12);z-index:500;max-height:400px;overflow-y:auto"></div>
+    </div>
+    <div class="nav-links" id="nav-links"></div>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="toggleLang()" id="lang-toggle">🌐 EN</button>
+      <button class="btn nav-cta" onclick="abrirPag('sobre')" id="nav-sobre"></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header id="hero">
+  <div class="tag" id="hero-tag" style="background:rgba(255,255,255,.2);color:#fff;margin-bottom:18px"></div>
+  <h1 id="hero-h1"></h1>
+  <p class="sub" id="hero-sub"></p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <button class="btn" id="hero-btn1" style="background:#fff;color:var(--vo)" onclick="document.getElementById('blog').scrollIntoView({behavior:'smooth'})"></button>
+    <button class="btn btn-out" id="hero-btn2" style="border-color:rgba(255,255,255,.6);color:#fff" onclick="document.getElementById('calculadora').scrollIntoView({behavior:'smooth'})"></button>
+  </div>
+  <div class="pills" id="hero-pills"></div>
+</header>
+
+<!-- CATEGORIAS -->
+<section id="categorias">
+  <div class="container">
+    <div class="sec-tit"><h2 id="cat-h2"></h2><p id="cat-sub"></p></div>
+    <div class="cat-grid" id="cat-grid"></div>
+  </div>
+</section>
+
+<!-- AHORRO TIPS -->
+<section id="ahorro" class="seccion-alt">
+  <div class="container">
+    <div class="sec-tit"><div class="tag" style="margin-bottom:12px" id="tip-tag"></div><h2 id="tip-h2"></h2><p id="tip-sub"></p></div>
+    <div class="grid2" id="tips-grid"></div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="sec-tit"><div class="tag" style="margin-bottom:12px" id="blog-tag"></div><h2 id="blog-h2"></h2><p id="blog-sub"></p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:16px">
+      <div style="max-width:480px;width:100%;position:relative;margin-bottom:12px">
+        <input type="text" id="buscador" oninput="buscar()" style="width:100%;padding:11px 36px 11px 18px;border:2px solid var(--borde);border-radius:30px;font-size:.93rem;font-family:inherit;color:var(--txt);outline:none;transition:border-color .2s" onfocus="this.style.borderColor='var(--v)'" onblur="this.style.borderColor='var(--borde)'">
+        <button onclick="document.getElementById('buscador').value='';buscar()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#aaa;font-size:1rem">✕</button>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px" id="filtros"></div>
+    <div class="blog-grid" id="blog-grid"></div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora" class="seccion-alt">
+  <div class="container">
+    <div class="sec-tit"><div class="tag" style="margin-bottom:12px" id="calc-tag"></div><h2 id="calc-h2"></h2><p id="calc-sub"></p></div>
+    <div class="calc-box">
+      <div class="cr"><label id="calc-l1"></label><input type="range" id="mensual" min="10" max="2000" value="200" step="10" oninput="calcular()"><span class="cv" id="v-m">200 €</span></div>
+      <div class="cr"><label id="calc-l2"></label><input type="range" id="yrs" min="1" max="40" value="10" step="1" oninput="calcular()"><span class="cv" id="v-y">10 años</span></div>
+      <div class="cr"><label id="calc-l3"></label><input type="range" id="rnt" min="0" max="12" value="4" step="0.5" oninput="calcular()"><span class="cv" id="v-r">4%</span></div>
+      <div class="cres">
+        <div class="cm"><strong id="r-t">0 €</strong><span id="r-t-lbl"></span></div>
+        <div class="cm"><strong id="r-a">0 €</strong><span id="r-a-lbl"></span></div>
+        <div class="cm"><strong id="r-g">0 €</strong><span id="r-g-lbl"></span></div>
+        <div class="cm"><strong id="r-x">0x</strong><span id="r-x-lbl"></span></div>
+      </div>
+      <div class="aviso" id="calc-disclaimer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRESUPUESTO -->
+<section id="presupuesto">
+  <div class="container">
+    <div class="sec-tit"><div class="tag" style="margin-bottom:12px" id="pres-tag"></div><h2 id="pres-h2"></h2><p id="pres-sub"></p></div>
+    <div style="border-radius:10px;overflow:hidden;height:46px;display:flex;font-weight:600;font-size:.9rem;margin-bottom:16px">
+      <div style="width:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;color:#fff" id="pres-b1"></div>
+      <div style="width:30%;background:#378ADD;display:flex;align-items:center;justify-content:center;color:#fff" id="pres-b2"></div>
+      <div style="width:20%;background:#D85A30;display:flex;align-items:center;justify-content:center;color:#fff" id="pres-b3"></div>
+    </div>
+    <div class="grid3" id="pres-grid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="seccion-alt">
+  <div class="container" style="max-width:720px">
+    <div class="sec-tit"><div class="tag" style="margin-bottom:12px" id="faq-tag"></div><h2 id="faq-h2"></h2></div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,#0a5c47,#1D9E75);color:#fff;text-align:center;padding:72px 20px">
+  <div class="container">
+    <div class="tag" id="cta-tag" style="background:rgba(255,255,255,.2);color:#fff;margin-bottom:16px"></div>
+    <h2 id="cta-h2" style="color:#fff;margin-bottom:12px"></h2>
+    <p id="cta-sub" style="opacity:.88;max-width:480px;margin:0 auto 28px"></p>
+    <button class="btn" id="cta-btn" style="background:#fff;color:var(--vo)" onclick="alert(lang==='es'?'Newsletter próximamente disponible. ¡Gracias!':'Newsletter coming soon. Thank you!')"></button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid" id="foot-grid"></div>
+  <div class="foot-bot">
+    <span id="foot-copy"></span>
+    <div class="foot-legal" id="foot-legal"></div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// IDIOMA
+// ============================================================
+let lang = localStorage.getItem('lang') || 'es';
+let sw_analytics=false, sw_ads=false;
+
+const T = {
+  es:{
+    navLinks:['Ahorro','Deudas','Inversión','Presupuesto','Libertad financiera','Calculadora','Blog'],
+    navSobre:'Sobre nosotros',
+    langBtn:'🌐 EN',
+    heroTag:'Educación financiera honesta y práctica',
+    heroH1:'Toma el control de\ntu dinero, hoy mismo',
+    heroSub:'Guías, herramientas y consejos reales sobre ahorro, inversión, deudas y libertad financiera. Sin humo, sin productos financieros que vender.',
+    heroBtn1:'Leer artículos →',
+    heroBtn2:'Calculadora gratuita',
+    heroPills:['📚 +25 artículos','🧮 Calculadora de ahorro','✅ Sin publicidad engañosa','🇪🇸 Enfocado en España'],
+    catH2:'¿Qué quieres mejorar hoy?',
+    catSub:'Elige una categoría y encuentra guías prácticas adaptadas a tu situación.',
+    cats:[
+      {ico:'💡',name:'Ahorro',sub:'Hábitos y trucos',cat:'Ahorro'},
+      {ico:'🔓',name:'Deudas',sub:'Planes para salir',cat:'Deudas'},
+      {ico:'📈',name:'Inversión',sub:'Desde cero',cat:'Inversión'},
+      {ico:'📊',name:'Presupuesto',sub:'Organiza tus gastos',cat:'Presupuesto'},
+      {ico:'🏆',name:'Libertad financiera',sub:'El gran objetivo',cat:'Libertad financiera'},
+      {ico:'🧠',name:'Psicología',sub:'Mentalidad y sesgos',cat:'Psicología del dinero'}
+    ],
+    tipTag:'Consejos de ahorro',
+    tipH2:'Pequeños hábitos, grandes resultados',
+    tipSub:'No necesitas ganar más para ahorrar. Empieza con lo que tienes.',
+    tips:[
+      {t:'Automatiza el ahorro el día de cobro',p:'Programa una transferencia automática nada más cobrar. Lo que no ves, no lo gastas. Es el truco más potente que existe.'},
+      {t:'Fondo de emergencia primero',p:'Antes de invertir, acumula entre 3 y 6 meses de gastos en una cuenta separada. Es tu red de seguridad.'},
+      {t:'Revisa tus suscripciones cada mes',p:'Muchas personas pagan por servicios que ya no usan. Un repaso mensual puede liberar 40–80 € sin sacrificar nada relevante.'},
+      {t:'Regla de las 48 horas',p:'Antes de cualquier compra no planificada, espera 48 horas. La mayoría de los impulsos desaparecen solos.'},
+      {t:'Planifica el menú semanal',p:'Ir al supermercado con lista y sin hambre reduce el gasto en alimentación un 20–30% sin comer peor.'},
+      {t:'Convierte el precio a horas de trabajo',p:'Antes de comprar algo, calcula cuántas horas trabajaste para pagarlo. Cambia radicalmente tu perspectiva.'}
+    ],
+    blogTag:'Blog de finanzas',
+    blogH2:'Artículos y guías prácticas',
+    blogSub:'Contenido honesto y actualizado sobre finanzas personales en España.',
+    blogSearch:'🔍 Buscar artículos...',
+    filterAll:'Todos',
+    readMore:'Leer artículo',
+    calcTag:'Herramienta gratuita',
+    calcH2:'Calculadora de ahorro e interés compuesto',
+    calcSub:'Descubre el poder del ahorro constante. Ajusta y ve crecer tu dinero en tiempo real.',
+    calcL1:'Ahorro mensual',
+    calcL2:'Años de ahorro',
+    calcL3:'Rentabilidad anual estimada (%)',
+    calcYears:'años',
+    calcR:['Capital final','Total aportado','Intereses generados','Multiplicador'],
+    calcDisclaimer:'⚠️ Simulación orientativa. La rentabilidad real puede variar. No constituye asesoramiento financiero.',
+    presTag:'Presupuesto personal',
+    presH2:'La regla del 50/30/20',
+    presSub:'El sistema más sencillo para organizar tus finanzas mes a mes.',
+    presB:['50% Necesidades','30% Deseos','20% Ahorro'],
+    presCards:[
+      {t:'50% Necesidades',p:'Alquiler o hipoteca, alimentación, transporte, suministros del hogar, seguros básicos y cuotas mínimas de deudas.',c:'#0F6E56'},
+      {t:'30% Deseos',p:'Ocio, restaurantes, viajes, suscripciones de entretenimiento, ropa no esencial y hobbies.',c:'#185FA5'},
+      {t:'20% Ahorro e inversión',p:'Fondo de emergencia, inversión a largo plazo, amortización extra de deudas y ahorro para objetivos concretos.',c:'#993C1D'}
+    ],
+    faqTag:'Preguntas frecuentes',
+    faqH2:'Resolvemos tus dudas',
+    faqs:[
+      {q:'¿Con cuánto dinero puedo empezar a ahorrar?',a:'Puedes empezar con cualquier cantidad, incluso 10 € al mes. Lo importante es crear el hábito.'},
+      {q:'¿Qué es mejor: pagar deudas o invertir?',a:'Si tus deudas tienen un interés superior al 5–6% anual, es más rentable pagarlas antes de invertir. Siempre mantén antes un fondo de emergencia.'},
+      {q:'¿Cuánto debería tener en mi fondo de emergencia?',a:'Entre 3 y 6 meses de tus gastos esenciales. Si eres autónomo, apunta a 6–12 meses.'},
+      {q:'¿Son seguros los ETFs para principiantes?',a:'Toda inversión tiene riesgo, pero los ETFs diversificados son una de las opciones con mejor relación rentabilidad/riesgo a largo plazo. Consulta siempre con un asesor antes de invertir.'},
+      {q:'¿DineroInteligente.es vende productos financieros?',a:'No. Este sitio es puramente informativo y educativo. No vendemos ni recomendamos productos financieros a cambio de comisión.'}
+    ],
+    ctaTag:'Empieza hoy',
+    ctaH2:'Tu futuro financiero empieza con una decisión',
+    ctaSub:'Únete a los lectores de DineroInteligente.es y recibe consejos prácticos cada semana.',
+    ctaBtn:'Suscribirme al newsletter gratuito',
+    footDesc:'Educación financiera práctica y honesta para personas reales. Sin productos que vender, sin conflictos de interés.',
+    footCats:'Categorías',
+    footSite:'El sitio web',
+    footLegal:'Legal',
+    footLinks:['Sobre nosotros','Contacto','Calculadora de ahorro','Blog'],
+    footLegalLinks:['Política de privacidad','Política de cookies','Aviso legal'],
+    footCopy:'© 2025 DineroInteligente.es — Todos los derechos reservados',
+    pagBack:'← Volver a DineroInteligente.es',
+    searchPlaceholder:'🔍 Buscar en el sitio...',
+    searchSections:'Secciones y páginas',
+    searchArticles:'Artículos del blog',
+    searchEmpty:'Sin resultados para',
+    // COOKIES
+    ckTitle:'🍪 Usamos cookies',
+    ckText:'Este sitio usa cookies propias y de terceros para mejorar la experiencia y mostrarte anuncios relevantes. Puedes aceptar todas, configurar tus preferencias o rechazar las no esenciales.',
+    ckReject:'Solo esenciales',
+    ckConfig:'Configurar',
+    ckAccept:'Aceptar todas',
+    ccTitle:'Configuración de cookies',
+    ccSub:'Elige qué tipos de cookies quieres permitir.',
+    ccEss:'Cookies esenciales',
+    ccEssSub:'Necesarias para el funcionamiento del sitio. No se pueden desactivar.',
+    ccAlways:'Siempre activas',
+    ccAna:'Cookies de analítica',
+    ccAnaSub:'Nos ayudan a entender cómo usas el sitio (Google Analytics).',
+    ccAds:'Cookies publicitarias',
+    ccAdsSub:'Usadas por Google AdSense para mostrar anuncios relevantes.',
+    ccCancel:'Cancelar',
+    ccSave:'Guardar preferencias',
+  },
+  en:{
+    navLinks:['Savings','Debt','Investing','Budget','Financial Freedom','Calculator','Blog'],
+    navSobre:'About us',
+    langBtn:'🌐 ES',
+    heroTag:'Honest and practical financial education',
+    heroH1:'Take control of\nyour money, today',
+    heroSub:'Real guides, tools and advice on saving, investing, debt and financial freedom. No fluff, no products to sell.',
+    heroBtn1:'Read articles →',
+    heroBtn2:'Free calculator',
+    heroPills:['📚 25+ articles','🧮 Savings calculator','✅ No misleading ads','🇪🇸 Spain-focused'],
+    catH2:'What do you want to improve today?',
+    catSub:'Choose a category and find practical guides tailored to your situation.',
+    cats:[
+      {ico:'💡',name:'Savings',sub:'Habits & tips',cat:'Savings'},
+      {ico:'🔓',name:'Debt',sub:'Plans to get out',cat:'Debt'},
+      {ico:'📈',name:'Investing',sub:'From scratch',cat:'Investing'},
+      {ico:'📊',name:'Budget',sub:'Organize your spending',cat:'Budget'},
+      {ico:'🏆',name:'Financial Freedom',sub:'The big goal',cat:'Financial Freedom'},
+      {ico:'🧠',name:'Psychology',sub:'Mindset & biases',cat:'Money Psychology'}
+    ],
+    tipTag:'Savings tips',
+    tipH2:'Small habits, big results',
+    tipSub:"You don't need to earn more to save. Start with what you have.",
+    tips:[
+      {t:'Automate savings on payday',p:"Set up an automatic transfer as soon as you get paid. What you don't see, you don't spend. It's the most powerful savings trick there is."},
+      {t:'Emergency fund first',p:'Before investing, build up 3–6 months of expenses in a separate account. That is your safety net.'},
+      {t:'Review subscriptions every month',p:"Many people pay for services they no longer use. A monthly review can free up 40–80 € without sacrificing anything important."},
+      {t:'The 48-hour rule',p:'Before any unplanned purchase, wait 48 hours. Most impulses disappear on their own.'},
+      {t:'Plan your weekly meals',p:'Going to the supermarket with a list and not hungry reduces your food bill by 20–30% without eating worse.'},
+      {t:'Convert the price to hours of work',p:'Before buying something, calculate how many hours you worked to pay for it. It radically changes your perspective.'}
+    ],
+    blogTag:'Finance blog',
+    blogH2:'Articles and practical guides',
+    blogSub:'Honest and updated content on personal finance in Spain.',
+    blogSearch:'🔍 Search articles...',
+    filterAll:'All',
+    readMore:'Read article',
+    calcTag:'Free tool',
+    calcH2:'Savings & compound interest calculator',
+    calcSub:'Discover the power of consistent saving. Adjust the values and watch your money grow in real time.',
+    calcL1:'Monthly savings',
+    calcL2:'Years of saving',
+    calcL3:'Estimated annual return (%)',
+    calcYears:'years',
+    calcR:['Final capital','Total contributed','Interest earned','Multiplier'],
+    calcDisclaimer:'⚠️ Indicative simulation only. Actual returns may vary. Not financial advice.',
+    presTag:'Personal budget',
+    presH2:'The 50/30/20 rule',
+    presSub:'The simplest system to organise your finances month by month.',
+    presB:['50% Needs','30% Wants','20% Savings'],
+    presCards:[
+      {t:'50% Needs',p:'Rent or mortgage, food, transport, household bills, basic insurance and minimum debt payments.',c:'#0F6E56'},
+      {t:'30% Wants',p:'Entertainment, restaurants, travel, streaming subscriptions, non-essential clothing and hobbies.',c:'#185FA5'},
+      {t:'20% Savings & investing',p:'Emergency fund, long-term investment, extra debt repayment and saving for specific goals.',c:'#993C1D'}
+    ],
+    faqTag:'FAQ',
+    faqH2:'We answer your questions',
+    faqs:[
+      {q:'How much money do I need to start saving?',a:'You can start with any amount, even €10 a month. The important thing is to build the habit.'},
+      {q:'Is it better to pay off debt or invest?',a:'If your debts have an interest rate above 5–6% per year, it is more profitable to pay them off before investing. Always maintain an emergency fund first.'},
+      {q:'How much should I have in my emergency fund?',a:'Between 3 and 6 months of your essential expenses. If you are self-employed, aim for 6–12 months.'},
+      {q:'Are ETFs safe for beginners?',a:'All investment carries risk, but diversified ETFs are one of the best risk/return options over the long term. Always consult an advisor before investing.'},
+      {q:'Does DineroInteligente.es sell financial products?',a:'No. This site is purely informational and educational. We do not sell or recommend financial products in exchange for commission.'}
+    ],
+    ctaTag:'Start today',
+    ctaH2:'Your financial future starts with one decision',
+    ctaSub:'Join DineroInteligente.es readers and receive practical tips every week.',
+    ctaBtn:'Subscribe to the free newsletter',
+    footDesc:'Practical and honest financial education for real people. No products to sell, no conflicts of interest.',
+    footCats:'Categories',
+    footSite:'The website',
+    footLegal:'Legal',
+    footLinks:['About us','Contact','Savings calculator','Blog'],
+    footLegalLinks:['Privacy policy','Cookie policy','Legal notice'],
+    footCopy:'© 2025 DineroInteligente.es — All rights reserved',
+    pagBack:'← Back to DineroInteligente.es',
+    searchPlaceholder:'🔍 Search the site...',
+    searchSections:'Sections & pages',
+    searchArticles:'Blog articles',
+    searchEmpty:'No results for',
+    ckTitle:'🍪 We use cookies',
+    ckText:'This site uses first-party and third-party cookies (analytics, advertising) to improve your experience and show you relevant ads. You can accept all, configure your preferences or reject non-essential ones.',
+    ckReject:'Essential only',
+    ckConfig:'Configure',
+    ckAccept:'Accept all',
+    ccTitle:'Cookie settings',
+    ccSub:'Choose which types of cookies you want to allow.',
+    ccEss:'Essential cookies',
+    ccEssSub:'Required for the site to function. Cannot be disabled.',
+    ccAlways:'Always active',
+    ccAna:'Analytics cookies',
+    ccAnaSub:'Help us understand how you use the site (Google Analytics).',
+    ccAds:'Advertising cookies',
+    ccAdsSub:'Used by Google AdSense to show relevant ads.',
+    ccCancel:'Cancel',
+    ccSave:'Save preferences',
+  }
+};
+
+// ============================================================
+// ARTÍCULOS (ES + EN)
+// ============================================================
+const ARTS = {
+  es:[
+    {cat:'Ahorro',bg:'#E1F5EE',ico:'💰',t:'6 min',titulo:'Cómo ahorrar 1.000 € en 6 meses con cualquier sueldo',desc:'Un plan semana a semana para llegar a tu primer gran hito de ahorro sin sacrificar tu calidad de vida.',html:`<h2>¿Por qué 1.000 € es el primer gran hito?</h2><p>Mil euros es la cantidad mínima recomendada como colchón de emergencia básico. Con ese dinero puedes afrontar una avería del coche, una factura inesperada o un mes complicado sin recurrir a deudas.</p><h2>El plan: 6 meses, 167 € al mes</h2><p>Para ahorrar 1.000 € en 6 meses necesitas apartar aproximadamente <strong>167 € al mes</strong>, unos 42 € a la semana.</p><h3>Mes 1 — Diagnóstico y cortes rápidos</h3><p>Anota cada gasto durante una semana. Cancela suscripciones sin uso, reduce pedidos a domicilio y compara tarifas de móvil. Muchas personas liberan entre 40 y 80 € sin notar un cambio real.</p><h3>Mes 2 — Automatiza el ahorro</h3><p>Abre una cuenta separada y programa una transferencia automática el día de cobro.</p><h3>Mes 3 — Elimina el gasto hormiga</h3><p>Lleva un presupuesto semanal en efectivo para gastos pequeños. Cuando se acaba, se acaba.</p><h3>Mes 4 — Genera ingresos extra</h3><p>Vende en Wallapop o Vinted, ofrece servicios puntuales. Una venta al mes puede sumar 50–150 € adicionales.</p><h3>Mes 5 — Optimiza el supermercado</h3><p>Planifica el menú semanal y compra marcas blancas en productos básicos.</p><h3>Mes 6 — Sprint final</h3><p>Aplica el reto de los 30 días: no compras nada que no sea estrictamente necesario.</p><table><tr><th>Mes</th><th>Acción</th><th>Meta</th></tr><tr><td>1</td><td>Diagnóstico</td><td>100 €</td></tr><tr><td>2</td><td>Automatizar</td><td>150 €</td></tr><tr><td>3</td><td>Gasto hormiga</td><td>167 €</td></tr><tr><td>4</td><td>Ingresos extra</td><td>167 €</td></tr><tr><td>5</td><td>Supermercado</td><td>167 €</td></tr><tr><td>6</td><td>Sprint final</td><td>249 €</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>1.000 €</strong></td></tr></table>`,foot:'¿Te ha resultado útil? Compártelo con alguien que quiera mejorar su situación financiera.'},
+    {cat:'Deudas',bg:'#E6F1FB',ico:'📉',t:'7 min',titulo:'Cómo salir de las deudas cuando crees que es imposible',desc:'Estrategias reales para personas con deudas de tarjeta, préstamos personales o descubiertos bancarios.',html:`<h2>Acepta la situación sin dramatismo</h2><p>El primer obstáculo es psicológico. Conocer el terreno es el primer paso hacia la solución.</p><h2>Paso 1: inventario completo de deudas</h2><p>Anota: nombre del acreedor, saldo pendiente, TAE, cuota mensual y fecha estimada de liquidación.</p><h2>Paso 2: elige tu método</h2><h3>Bola de nieve</h3><p>Ataca la deuda más pequeña primero. Genera motivación rápida.</p><h3>Avalancha</h3><p>Ataca la de mayor TAE primero. Pagarás menos dinero en total.</p><h2>Paso 3: negocia con tus acreedores</h2><p>Los bancos negocian. Llama antes de entrar en mora. Puedes pedir carencia, reducción de cuota o quita parcial.</p><h2>Paso 4: ingresos extra dedicados a deuda</h2><p>Vende lo que no usas, ofrece servicios freelance. Cada euro extra debe ir directamente a amortizar deuda.</p>`,foot:'Salir de las deudas empieza por un inventario honesto y un método claro.'},
+    {cat:'Inversión',bg:'#FAEEDA',ico:'📈',t:'8 min',titulo:'ETFs para principiantes: qué son y cómo empezar con 50 €',desc:'Todo lo que necesitas saber sobre los fondos indexados antes de hacer tu primera inversión.',html:`<h2>¿Qué es un ETF?</h2><p>ETF (Exchange Traded Fund) es un fondo cotizado que por dentro contiene cientos de empresas. En lugar de apostar por una sola empresa, compras una cesta diversificada.</p><h2>Ventajas para principiantes</h2><ul><li>Diversificación automática</li><li>Comisiones bajas (0,05–0,20% anual)</li><li>Transparencia total</li><li>Accesible desde 1 €</li></ul><h2>Cómo empezar en 5 pasos</h2><ol><li>Abre cuenta en MyInvestor, DEGIRO o Indexa Capital</li><li>Completa el perfil de inversor (MiFID II)</li><li>Transfiere tu primer depósito (mínimo 50 €)</li><li>Busca el ticker del ETF y compra</li><li>Aporta de forma periódica cada mes (DCA)</li></ol><h2>Fiscalidad en España</h2><table><tr><th>Ganancia</th><th>Tipo</th></tr><tr><td>Hasta 6.000 €</td><td>19%</td></tr><tr><td>6.000–50.000 €</td><td>21%</td></tr><tr><td>50.000–200.000 €</td><td>23%</td></tr><tr><td>+200.000 €</td><td>27%</td></tr></table>`,foot:'Usa nuestra calculadora gratuita para ver cuánto puede crecer tu inversión.'},
+    {cat:'Libertad financiera',bg:'#FBEAF0',ico:'🏆',t:'7 min',titulo:'Qué es la libertad financiera y cuánto dinero necesitas para lograrla',desc:'Calculamos tu número exacto y te explicamos cómo llegar a él según tu situación actual.',html:`<h2>Definición real</h2><p>La libertad financiera es el estado en el que tus ingresos pasivos cubren todos tus gastos. Trabajar pasa a ser una elección, no una obligación.</p><h2>La regla del 4%: calcula tu número</h2><p>Multiplica tus gastos anuales por 25. Ese es el patrimonio que necesitas.</p><table><tr><th>Gastos mensuales</th><th>Patrimonio objetivo</th></tr><tr><td>1.000 €</td><td>300.000 €</td></tr><tr><td>1.500 €</td><td>450.000 €</td></tr><tr><td>2.000 €</td><td>600.000 €</td></tr></table><h2>Los 7 niveles</h2><ol><li>Claridad</li><li>Autocontrol</li><li>Estabilidad</li><li>Libertad de deuda</li><li>Seguridad</li><li>Independencia</li><li>Abundancia</li></ol>`,foot:'Calcula tu número, define en qué nivel estás y da el siguiente paso.'},
+    {cat:'Presupuesto',bg:'#EAF3DE',ico:'🏠',t:'6 min',titulo:'La regla 50/30/20: cómo aplicarla si tienes un sueldo bajo',desc:'Adaptamos la regla más famosa de las finanzas personales a la realidad de los salarios en España.',html:`<h2>Qué es la regla del 50/30/20</h2><p>Divide tus ingresos netos en: 50% necesidades, 30% deseos y 20% ahorro e inversión.</p><h2>Distribuciones adaptadas por sueldo</h2><table><tr><th>Sueldo neto</th><th>Necesidades</th><th>Deseos</th><th>Ahorro</th></tr><tr><td>1.000 €</td><td>75% (750 €)</td><td>15% (150 €)</td><td>10% (100 €)</td></tr><tr><td>1.500 €</td><td>60% (900 €)</td><td>25% (375 €)</td><td>15% (225 €)</td></tr><tr><td>2.000 €</td><td>50% (1.000 €)</td><td>30% (600 €)</td><td>20% (400 €)</td></tr></table><h2>El principio inamovible</h2><p>Ahorra antes de gastar, no con lo que sobre.</p>`,foot:'Prueba nuestra calculadora gratuita para ver cuánto puedes ahorrar.'},
+    {cat:'Psicología del dinero',bg:'#EEEDFE',ico:'🧠',t:'7 min',titulo:'Por qué gastamos más de lo que queremos y cómo evitarlo',desc:'Los sesgos cognitivos que sabotean tus finanzas y las técnicas probadas para vencerlos.',html:`<h2>El problema no es la fuerza de voluntad</h2><p>Gastar más de lo planeado no es falta de disciplina — es la respuesta normal de un cerebro ante un entorno diseñado para provocar el gasto.</p><h2>Sesgo 1: el dinero de plástico no duele</h2><p>Gastamos un 12–18% más cuando pagamos con tarjeta que en efectivo.</p><h2>Sesgo 2: el descuento hiperbólico</h2><p>Preferimos 50 € hoy que 100 € en un año. Por eso postergamos el ahorro.</p><h2>Sesgo 3: el anclaje de precios</h2><p>Un descuento del 40% sigue siendo caro si el precio original era excesivo.</p><h2>Técnicas que funcionan</h2><ul><li>Regla de las 48 horas</li><li>Coste en horas de trabajo</li><li>Presupuesto de diversión fijo</li><li>Eliminar apps de compra del móvil</li></ul>`,foot:'La consciencia es el primer paso. El segundo es el hábito.'},
+    {cat:'Ahorro',bg:'#E1F5EE',ico:'🏦',t:'5 min',titulo:'Cuentas de ahorro remuneradas en España: cuáles pagan más en 2025',desc:'Comparamos las mejores opciones para sacar rentabilidad a tu dinero sin arriesgar ni un euro.',html:`<h2>¿Qué es una cuenta de ahorro remunerada?</h2><p>Es una cuenta bancaria que paga intereses sobre el saldo depositado con liquidez inmediata. Son la opción más conservadora para rentabilizar tus ahorros.</p><h2>Criterios para elegir</h2><ul><li>TAE real sin condiciones de permanencia</li><li>Sin vinculación obligatoria (nómina, tarjetas)</li><li>Cobertura del FGD hasta 100.000 € por titular</li><li>Liquidez inmediata</li></ul><h2>Alternativa: fondos monetarios</h2><p>Para saldos superiores a 10.000 €, los fondos monetarios de bajo coste pueden ofrecer rentabilidad similar con ventaja fiscal.</p>`,foot:'La seguridad de tu fondo de emergencia es más importante que su rentabilidad. Prioriza la liquidez.'},
+    {cat:'Inversión',bg:'#FAEEDA',ico:'💼',t:'6 min',titulo:'Plan de pensiones o ETFs: qué es mejor para tu jubilación',desc:'Analizamos los pros y contras de los dos vehículos de ahorro para la jubilación más populares en España.',html:`<h2>El dilema del ahorro para la jubilación</h2><p>La pensión pública media ronda el 70–80% del último salario. El ahorro privado complementario es prácticamente una necesidad.</p><h2>Plan de pensiones</h2><p><strong>Ventaja:</strong> reducen la base imponible del IRPF hasta 1.500 € anuales.<br><strong>Inconveniente:</strong> el dinero queda bloqueado hasta la jubilación.</p><h2>ETFs para la jubilación</h2><p><strong>Ventaja:</strong> total liquidez y comisiones mínimas.<br><strong>Inconveniente:</strong> no tienen deducción fiscal en la aportación.</p>`,foot:'Consulta siempre con un asesor fiscal certificado antes de tomar decisiones sobre tu jubilación.'},
+    {cat:'Deudas',bg:'#E6F1FB',ico:'💳',t:'5 min',titulo:'Tarjetas de crédito: cómo usarlas sin caer en la trampa',desc:'Las tarjetas de crédito no son malas por sí solas. El problema es cómo las usamos.',html:`<h2>La tarjeta de crédito no es tu enemiga</h2><p>Usada correctamente ofrece: protección en compras online, seguros de viaje, puntos o cashback, y financiación gratuita de hasta 55 días.</p><h2>Reglas de oro</h2><ul><li>Domicilia siempre el pago total del extracto, nunca el mínimo</li><li>Trata el saldo como si ya estuviera gastado de tu cuenta</li><li>Activa alertas de gasto en tiempo real</li><li>Evita las tarjetas revolving</li></ul><h2>Las tarjetas revolving: el mayor peligro</h2><p>Ofrecen cuotas fijas bajas pero el capital genera intereses continuamente. Muchas han sido declaradas usurarias por el Tribunal Supremo.</p>`,foot:'Si ya tienes deuda de tarjeta, prioriza pagarla antes que cualquier otra inversión.'},
+    {cat:'Presupuesto',bg:'#EAF3DE',ico:'📋',t:'5 min',titulo:'Cómo crear un presupuesto personal desde cero en menos de una hora',desc:'Guía paso a paso para organizar tus finanzas aunque nunca hayas llevado un presupuesto antes.',html:`<h2>Paso 1: calcula tus ingresos netos</h2><p>Anota todos los ingresos mensuales después de impuestos. Si varían, usa la media de los últimos 6 meses.</p><h2>Paso 2: lista todos tus gastos</h2><p>Fijos (alquiler, seguros, suscripciones) y variables (alimentación, ocio, ropa). Revisa los últimos 3 meses de extractos.</p><h2>Paso 3: calcula el saldo</h2><p>Ingresos menos gastos. Si es negativo, actúa: reduce gastos o aumenta ingresos.</p><h2>Paso 4: asigna cada euro a un propósito</h2><p>Aplica la regla 50/30/20. El dinero sobrante debe tener destino asignado.</p>`,foot:'Un presupuesto no es perfecto desde el primer mes. Mejora con la práctica.'},
+    {cat:'Ahorro',bg:'#E1F5EE',ico:'🧾',t:'4 min',titulo:'El método de los sobres: la técnica de ahorro más antigua que sigue funcionando',desc:'Cómo controlar el gasto en efectivo por categorías y por qué este método centenario sigue siendo efectivo.',html:`<h2>¿En qué consiste?</h2><p>Al principio del mes retiras en efectivo el dinero presupuestado para cada categoría variable y lo metes en sobres separados. Cuando un sobre se vacía, ese gasto se acaba para el mes.</p><h2>¿Por qué funciona?</h2><p>Porque el dinero en efectivo duele más gastarlo que el digital. Ver cómo el sobre se vacía genera consciencia del gasto que las tarjetas no permiten.</p><h2>Para qué categorías funciona mejor</h2><ul><li>Alimentación y supermercado</li><li>Ocio y salidas</li><li>Ropa y calzado</li><li>Gastos personales pequeños</li></ul>`,foot:'Combina el método de los sobres con la regla del 50/30/20 para un sistema completo.'},
+    {cat:'Libertad financiera',bg:'#FBEAF0',ico:'⏰',t:'6 min',titulo:'FIRE: qué es el movimiento de jubilación anticipada y si es realista en España',desc:'El movimiento FIRE promete jubilarse a los 40. ¿Es posible en España con sueldos medios?',html:`<h2>¿Qué es el movimiento FIRE?</h2><p>FIRE (Financial Independence, Retire Early): acumular patrimonio suficiente para vivir de los rendimientos sin trabajar, generalmente antes de los 50.</p><h2>Variantes</h2><p><strong>Fat FIRE:</strong> sin restricciones de gasto. Requiere +1,5M €.<br><strong>Lean FIRE:</strong> estilo de vida frugal, menos patrimonio necesario.<br><strong>Barista FIRE:</strong> independencia parcial, trabajo a tiempo parcial.</p><h2>¿Es realista en España?</h2><p>Con sueldos medios (1.800–2.500 € netos), el FIRE estricto antes de los 50 es muy difícil. Pero el Barista FIRE sí es alcanzable con alta tasa de ahorro durante 15–20 años.</p><h2>Los pilares del FIRE</h2><ol><li>Tasa de ahorro del 40–60% de los ingresos</li><li>Control del estilo de vida</li><li>Inversión constante en ETFs</li><li>Ingresos alternativos</li></ol>`,foot:'Los principios del FIRE son aplicables a cualquier objetivo financiero, aunque no quieras jubilarte a los 40.'},
+    {cat:'Inversión',bg:'#FAEEDA',ico:'🏘️',t:'7 min',titulo:'Invertir en inmuebles en España: ventajas, riesgos y alternativas',desc:'¿Sigue siendo la vivienda la mejor inversión en España? Analizamos la rentabilidad real del ladrillo.',html:`<h2>Rentabilidad real de la vivienda en alquiler</h2><p>La rentabilidad bruta media ronda el 6–7% anual. Descontando impuestos, gastos y periodos sin inquilino, la neta se sitúa entre el 3% y el 4,5%.</p><h2>Ventajas</h2><ul><li>Activo tangible y psicológicamente seguro</li><li>Protección parcial frente a la inflación</li><li>Posibilidad de apalancamiento</li><li>Reducción del 60% en IRPF sobre alquiler habitual</li></ul><h2>Riesgos reales</h2><ul><li>Baja liquidez: vender tarda meses y cuesta el 8–10%</li><li>Concentración de riesgo</li><li>Gestión activa: inquilinos, reparaciones, impagos</li></ul><h2>Alternativas sin comprar</h2><p><strong>SOCIMIs:</strong> carteras de inmuebles cotizadas desde pequeñas cantidades.<br><strong>Crowdfunding inmobiliario:</strong> desde 500 €.</p>`,foot:'Analiza siempre los números reales antes de decidir. El ladrillo no siempre es la mejor opción.'},
+    {cat:'Psicología del dinero',bg:'#EEEDFE',ico:'🎯',t:'5 min',titulo:'Cómo establecer metas financieras que realmente se cumplan',desc:'La mayoría de los objetivos financieros fracasan no por falta de dinero, sino por estar mal definidos.',html:`<h2>El método SMART aplicado a las finanzas</h2><ul><li><strong>Específico:</strong> no "ahorrar más", sino "tener 3.000 € ahorrados"</li><li><strong>Medible:</strong> con un número concreto</li><li><strong>Alcanzable:</strong> realista con tus ingresos</li><li><strong>Relevante:</strong> conectado con lo que importa en tu vida</li><li><strong>Temporal:</strong> con fecha límite concreta</li></ul><h2>Ejemplo correcto vs incorrecto</h2><p><strong>Mal:</strong> "Quiero ahorrar para un coche."<br><strong>Bien:</strong> "Quiero 8.000 € ahorrados para diciembre de 2026, ahorrando 333 € al mes."</p><h2>Prioriza tus objetivos</h2><p>Orden recomendado: fondo de emergencia → deudas de alto interés → objetivos a corto plazo → jubilación.</p>`,foot:'Define un solo objetivo financiero este mes, aplica el método SMART y revísalo cada semana.'},
+    {cat:'Ahorro',bg:'#E1F5EE',ico:'⚡',t:'4 min',titulo:'10 gastos que puedes reducir hoy mismo sin notar diferencia',desc:'Lista práctica de gastos cotidianos que la mayoría infravalora y que pueden sumar cientos de euros al año.',html:`<h2>Los gastos invisibles que drenan tu presupuesto</h2><ol><li><strong>Suscripciones sin uso</strong></li><li><strong>Agua embotellada</strong> — un filtro de grifo cuesta 30–80 € y dura años</li><li><strong>Comisiones bancarias</strong> — muchos bancos online son gratis</li><li><strong>Seguro del móvil</strong> — evalúa si lo has usado alguna vez</li><li><strong>Café de máquina</strong> — 360–500 € al año</li><li><strong>Gimnasio sin ir</strong> — si vas menos de 8 veces al mes</li><li><strong>Parking</strong> — explora alternativas más baratas</li><li><strong>Productos de limpieza de marca</strong> — los genéricos son iguales</li><li><strong>Energía</strong> — compara tarifa eléctrica</li><li><strong>Renovación automática de seguros</strong> — siempre sube el precio</li></ol>`,foot:'Elige tres de esta lista y actúa hoy. No mañana.'},
+    {cat:'Ahorro',bg:'#E1F5EE',ico:'🛒',t:'5 min',titulo:'Cómo ahorrar en la compra del supermercado sin comer peor',desc:'Estrategias para reducir la factura del supermercado entre un 20% y un 35% sin renunciar a una alimentación sana.',html:`<h2>Estrategias clave</h2><ol><li><strong>Planifica el menú antes de comprar</strong> — ahorra un 15–25%</li><li><strong>Marcas blancas en básicos</strong> — igual calidad, menor precio</li><li><strong>Nunca vayas con hambre</strong> — aumenta el gasto un 15–20%</li><li><strong>Aprovecha las ofertas de próxima caducidad</strong> — 30–50% de descuento</li><li><strong>Compara el precio por kilo</strong>, no por envase</li><li><strong>Reduce la frecuencia de compra</strong> — menos visitas, menos impulsos</li></ol><h2>Cuánto puedes ahorrar</h2><p>Una familia de dos personas puede pasar de 400 € a 280–320 € al mes aplicando estas estrategias.</p>`,foot:'El ahorro en el supermercado es inmediato. Puedes notarlo en la próxima compra.'},
+    {cat:'Presupuesto',bg:'#EAF3DE',ico:'🧾',t:'5 min',titulo:'Qué es el presupuesto base cero y cómo aplicarlo',desc:'El método de presupuesto más riguroso: asignas cada euro de tus ingresos a una categoría concreta hasta que no quede nada sin asignar.',html:`<h2>¿Qué es el presupuesto base cero?</h2><p>Cada mes empiezas desde cero y asignas cada euro a una categoría. La fórmula: <strong>Ingresos − Gastos asignados = 0</strong>. No significa gastarlo todo — cada euro tiene un destino, incluyendo el ahorro.</p><h2>Cómo aplicarlo</h2><ol><li>Anota tus ingresos netos del mes</li><li>Lista todas tus categorías de gasto</li><li>Asigna una cantidad a cada categoría</li><li>Incluye el ahorro como categoría con cantidad fija</li><li>Ajusta hasta llegar a cero</li></ol><h2>¿Para quién es ideal?</h2><p>Especialmente útil para autónomos y freelance con ingresos variables.</p>`,foot:'El presupuesto base cero no es para todo el mundo, pero es el más efectivo para quien quiere control total.'},
+    {cat:'Inversión',bg:'#FAEEDA',ico:'📊',t:'6 min',titulo:'Diversificación: qué es y por qué es la regla más importante de la inversión',desc:'Entender la diversificación es el primer paso para invertir de forma inteligente y reducir el riesgo.',html:`<h2>El principio más importante</h2><p>No pongas todos los huevos en la misma cesta. La diversificación distribuye el dinero entre diferentes activos para que el mal comportamiento de uno no arruine toda la cartera.</p><h2>Tipos de diversificación</h2><ul><li><strong>Por tipo de activo:</strong> acciones, bonos, inmuebles, liquidez</li><li><strong>Por geografía:</strong> diferentes países y regiones</li><li><strong>Por sector:</strong> tecnología, salud, consumo, energía</li><li><strong>Por tiempo (DCA):</strong> invertir de forma periódica</li></ul><h2>¿Cuánta diversificación es suficiente?</h2><p>Con un ETF global tienes exposición a miles de empresas con una sola compra. Más de dos o tres ETFs suele ser sobrediversificación.</p>`,foot:'Un solo ETF global diversificado es mejor punto de partida que diez activos mal elegidos.'},
+    {cat:'Deudas',bg:'#E6F1FB',ico:'🏠',t:'7 min',titulo:'Hipoteca fija vs variable en España: cuál elegir en 2025',desc:'Analizamos las diferencias, riesgos y ventajas de cada tipo de hipoteca.',html:`<h2>Hipoteca a tipo fijo</h2><p>La cuota mensual no cambia nunca. <strong>Ventaja:</strong> certeza total. <strong>Inconveniente:</strong> tipo inicial más alto que el variable.</p><h2>Hipoteca a tipo variable</h2><p>Se revisa según el Euríbor. <strong>Ventaja:</strong> si el Euríbor baja, tu cuota baja. <strong>Inconveniente:</strong> incertidumbre si el Euríbor sube.</p><h2>Hipoteca mixta</h2><p>Fija los primeros 3–10 años, luego variable. Combina certeza inicial con posibilidad de beneficiarse de bajadas.</p><h2>¿Cuál elegir?</h2><p>Depende de tu tolerancia al riesgo y la estabilidad de tus ingresos. Compara siempre la TAE y consulta con un intermediario independiente.</p>`,foot:'La hipoteca es probablemente la mayor decisión financiera de tu vida. Tómate el tiempo necesario.'},
+    {cat:'Psicología del dinero',bg:'#EEEDFE',ico:'💬',t:'5 min',titulo:'Cómo hablar de dinero en pareja sin que acabe en discusión',desc:'El dinero es la principal causa de conflicto en las relaciones de pareja. Estas estrategias ayudan a alinear objetivos.',html:`<h2>Modelos de gestión económica en pareja</h2><ul><li><strong>Cuenta conjunta total:</strong> máxima transparencia, requiere mucha confianza</li><li><strong>Cuentas separadas con gastos compartidos:</strong> más autonomía</li><li><strong>Sistema mixto:</strong> cuenta común para hogar, cuentas individuales para gastos personales</li></ul><h2>Reglas para una conversación productiva</h2><ol><li>Elige un momento tranquilo, sin estrés</li><li>Habla de objetivos compartidos, no de errores del pasado</li><li>Usa datos concretos, no suposiciones</li><li>Acuerda revisiones periódicas mensuales</li></ol>`,foot:'Las parejas que hablan de dinero regularmente tienen menos conflictos financieros.'},
+    {cat:'Inversión',bg:'#FAEEDA',ico:'🤖',t:'5 min',titulo:'Qué son los roboadvisors y si merece la pena usarlos en España',desc:'Los gestores automatizados de inversión prometen carteras diversificadas con comisiones bajas.',html:`<h2>¿Qué es un roboadvisor?</h2><p>Plataforma de inversión automatizada que construye y gestiona una cartera de ETFs según tu perfil de riesgo.</p><h2>Principales en España</h2><p><strong>Indexa Capital:</strong> el más conocido, carteras Vanguard con comisiones del 0,4–0,7%.<br><strong>MyInvestor:</strong> fondos indexados desde 150 €.<br><strong>Finizens:</strong> comisiones decrecientes según patrimonio.</p><h2>¿Para quién son ideales?</h2><p>Para personas que quieren invertir de forma inteligente sin dedicar tiempo a aprender sobre mercados financieros.</p>`,foot:'Un roboadvisor es mejor que no invertir nada.'},
+    {cat:'Ahorro',bg:'#E1F5EE',ico:'✈️',t:'5 min',titulo:'Cómo ahorrar para un viaje sin arruinar tus finanzas',desc:'Estrategia para financiar el viaje de tus sueños con dinero ahorrado, sin deudas ni estrés financiero.',html:`<h2>Paso a paso</h2><ol><li><strong>Calcula el coste real</strong> incluyendo vuelos, alojamiento, manutención, actividades, seguro y 15% de imprevistos</li><li><strong>Define la fecha</strong> y calcula el ahorro mensual necesario</li><li><strong>Abre una cuenta exclusiva</strong> para el viaje con el nombre del destino</li><li><strong>Compra con antelación</strong> — los vuelos son 20–40% más baratos con 3–6 meses de margen</li></ol><h2>Lo que no debes hacer</h2><p>Financiar un viaje con tarjeta de crédito a plazos al 24% TAE puede costarte un 20–30% más de lo que pagaste.</p>`,foot:'El mejor viaje es el que puedes pagar sin deudas y sin culpa.'},
+    {cat:'Libertad financiera',bg:'#FBEAF0',ico:'📉',t:'6 min',titulo:'Cómo reducir tus impuestos legalmente en España',desc:'Estrategias fiscales legales al alcance de cualquier contribuyente para pagar menos en la declaración de la renta.',html:`<h2>1. Plan de pensiones</h2><p>Reducen la base imponible del IRPF hasta 1.500 € anuales. Con tipo marginal del 30%, cada 1.000 € aportados ahorran 300 € en impuestos.</p><h2>2. Deducción por vivienda habitual</h2><p>Si compraste antes del 1/1/2013, puedes aplicar deducción del 15% sobre máximo 9.040 € anuales.</p><h2>3. Deducciones autonómicas</h2><p>Cada comunidad tiene deducciones adicionales: guardería, libros escolares, alquiler, donativos. Revísalas antes de presentar.</p><h2>4. Compensación de pérdidas</h2><p>Las pérdidas de inversiones pueden compensar ganancias del mismo año o de los 4 años siguientes.</p><h2>5. Donativos a ONG</h2><p>Deducción del 80% de los primeros 150 € donados y 35% del resto.</p>`,foot:'La optimización fiscal legal es una de las formas más eficientes de mejorar tu situación financiera.'},
+    {cat:'Psicología del dinero',bg:'#EEEDFE',ico:'🔄',t:'5 min',titulo:'El efecto del interés compuesto: por qué empezar hoy vale el doble que mañana',desc:'Einstein lo llamó la octava maravilla del mundo. Entender el interés compuesto cambia tu relación con el ahorro.',html:`<h2>¿Qué es el interés compuesto?</h2><p>Los intereses generados se reinvierten y a su vez generan más intereses. Con el tiempo, el crecimiento es exponencial.</p><h2>El ejemplo que lo explica todo</h2><p><strong>Ana</strong> invierte 200 €/mes durante 10 años desde los 25. <strong>Carlos</strong> invierte 200 €/mes durante 30 años desde los 35. Al 7% anual, a los 65 años Ana tiene ~430.000 € y Carlos ~227.000 €. Ana aportó 3 veces menos.</p><h2>La regla del 72</h2><p>Divide 72 entre la rentabilidad anual para saber en cuántos años se duplica tu dinero: al 6% → 12 años, al 8% → 9 años.</p>`,foot:'El mejor momento para empezar fue hace diez años. El segundo mejor es hoy.'},
+    {cat:'Deudas',bg:'#E6F1FB',ico:'🏠',t:'6 min',titulo:'¿Amortizar plazo o cuota en la hipoteca? Cuándo conviene cada opción',desc:'Una de las decisiones más importantes con tu hipoteca. Te explicamos cuándo conviene cada opción con ejemplos reales.',html:`<h2>¿Qué significa cada opción?</h2><p><strong>Reducir cuota:</strong> pagas menos cada mes, durante el mismo tiempo.<br><strong>Reducir plazo:</strong> pagas igual cada mes, durante menos años.</p><h2>¿Cuál ahorra más dinero?</h2><p>Reducir plazo siempre ahorra más en intereses totales. Al acortar el tiempo, los intereses se calculan sobre menos meses.</p><h2>¿Cuándo conviene reducir cuota?</h2><ul><li>Si tu presupuesto mensual está muy ajustado</li><li>Si tienes ingresos variables</li><li>Si prevés incertidumbre laboral</li></ul><h2>¿Cuándo conviene reducir plazo?</h2><ul><li>Si tu situación es estable y puedes mantener la cuota</li><li>Si quieres maximizar el ahorro total en intereses</li><li>Si te quedan más de 10 años de hipoteca</li></ul>`,foot:'Reducir plazo ahorra más dinero. Reducir cuota da más tranquilidad mensual.'},
+    {cat:'Presupuesto',bg:'#EAF3DE',ico:'📝',t:'6 min',titulo:'Declaración de la renta conjunta o individual: cuál sale mejor según tu caso',desc:'Cada año millones de parejas se hacen la misma pregunta. Te explicamos cuándo conviene cada modalidad.',html:`<h2>¿Cuándo conviene la conjunta?</h2><p>Cuando uno de los cónyuges tiene ingresos muy bajos o nulos. La reducción de 3.400 € compensa el hecho de sumar ingresos en una base mayor.</p><h2>¿Cuándo conviene la individual?</h2><p>Cuando ambos tienen ingresos similares y elevados. La conjunta puede perjudicar al sumar ambos ingresos en tramos más altos.</p><h2>¿Cómo saberlo?</h2><p>Usa el simulador gratuito de la AEAT en Renta Web. Calcula ambas opciones antes de confirmar — solo lleva 5 minutos.</p>`,foot:'Simula ambas opciones antes de confirmar. Puede ahorrarte cientos de euros.'},
+    {cat:'Presupuesto',bg:'#EAF3DE',ico:'💼',t:'7 min',titulo:'Finanzas para autónomos: cómo organizar tus ingresos variables',desc:'Ser autónomo complica la gestión del dinero. Esta guía te explica cómo organizarte cuando no sabes cuánto vas a ingresar cada mes.',html:`<h2>El sistema de tres cuentas</h2><ul><li><strong>Cuenta de negocio:</strong> donde entran todos los cobros</li><li><strong>Cuenta de impuestos:</strong> reserva el 25–35% de cada cobro</li><li><strong>Cuenta personal:</strong> solo te transfieres lo que puedes gastar</li></ul><h2>¿Qué porcentaje reservar?</h2><table><tr><th>Rendimiento anual</th><th>Reservar</th></tr><tr><td>Menos de 12.000 €</td><td>15–18%</td></tr><tr><td>12.000–25.000 €</td><td>20–25%</td></tr><tr><td>25.000–45.000 €</td><td>28–33%</td></tr><tr><td>+45.000 €</td><td>33–40%</td></tr></table><h2>Fondo de emergencia del autónomo</h2><p>Mínimo 6–12 meses de gastos, el doble que para un asalariado.</p>`,foot:'Como autónomo, la organización financiera no es opcional — es la diferencia entre sobrevivir y prosperar.'}
+  ],
+  en:[
+    {cat:'Savings',bg:'#E1F5EE',ico:'💰',t:'6 min',titulo:'How to save €1,000 in 6 months on any salary',desc:'A week-by-week plan to reach your first major savings milestone without sacrificing your quality of life.',html:`<h2>Why €1,000 is the first big milestone</h2><p>One thousand euros is the minimum recommended as a basic emergency cushion. With that money you can handle a car breakdown, an unexpected bill or a tough month without resorting to debt.</p><h2>The plan: 6 months, €167 per month</h2><p>To save €1,000 in 6 months you need to set aside approximately <strong>€167 per month</strong>, about €42 per week.</p><h3>Month 1 — Diagnosis and quick cuts</h3><p>Track every expense for a week. Cancel unused subscriptions, cut back on takeaways and compare mobile tariffs. Many people free up €40–80 without noticing any real change.</p><h3>Month 2 — Automate savings</h3><p>Open a separate account and set up an automatic transfer on payday.</p><h3>Month 3 — Cut micro-spending</h3><p>Keep a weekly cash budget for small expenses. When it's gone, it's gone.</p><h3>Month 4 — Generate extra income</h3><p>Sell items on second-hand platforms, offer occasional services. One sale a month can add €50–150.</p><h3>Month 5 — Optimise grocery shopping</h3><p>Plan weekly menus and buy own-brand products for basics.</p><h3>Month 6 — Final sprint</h3><p>Apply the 30-day challenge: buy nothing that isn't strictly necessary.</p><table><tr><th>Month</th><th>Action</th><th>Target</th></tr><tr><td>1</td><td>Diagnosis</td><td>€100</td></tr><tr><td>2</td><td>Automate</td><td>€150</td></tr><tr><td>3</td><td>Micro-spending</td><td>€167</td></tr><tr><td>4</td><td>Extra income</td><td>€167</td></tr><tr><td>5</td><td>Groceries</td><td>€167</td></tr><tr><td>6</td><td>Final sprint</td><td>€249</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>€1,000</strong></td></tr></table>`,foot:'Found this useful? Share it with someone who wants to improve their finances.'},
+    {cat:'Debt',bg:'#E6F1FB',ico:'📉',t:'7 min',titulo:'How to get out of debt when it feels impossible',desc:'Real strategies for people with credit card debt, personal loans or bank overdrafts.',html:`<h2>Accept the situation without drama</h2><p>The first obstacle is psychological. Knowing the terrain is the first step towards a solution.</p><h2>Step 1: full debt inventory</h2><p>Write down: creditor name, outstanding balance, APR, monthly payment and estimated payoff date.</p><h2>Step 2: choose your method</h2><h3>Snowball</h3><p>Attack the smallest debt first. Builds motivation quickly.</p><h3>Avalanche</h3><p>Attack the highest-APR debt first. You pay less money overall.</p><h2>Step 3: negotiate with creditors</h2><p>Banks negotiate. Call before going into arrears. You can request payment holidays, reduced instalments or partial write-offs.</p><h2>Step 4: direct extra income to debt</h2><p>Sell what you don't use, offer freelance services. Every extra euro should go straight to debt repayment.</p>`,foot:'Getting out of debt starts with an honest inventory and a clear method.'},
+    {cat:'Investing',bg:'#FAEEDA',ico:'📈',t:'8 min',titulo:'ETFs for beginners: what they are and how to start with €50',desc:'Everything you need to know about index funds before making your first investment.',html:`<h2>What is an ETF?</h2><p>An ETF (Exchange Traded Fund) is a listed fund that holds hundreds of companies inside. Instead of betting on one company, you buy a diversified basket.</p><h2>Advantages for beginners</h2><ul><li>Automatic diversification</li><li>Low fees (0.05–0.20% per year)</li><li>Full transparency</li><li>Accessible from €1</li></ul><h2>How to start in 5 steps</h2><ol><li>Open an account with a broker: MyInvestor, DEGIRO or Indexa Capital</li><li>Complete your investor profile (MiFID II requirement)</li><li>Transfer your first deposit (minimum €50)</li><li>Search for the ETF ticker and buy</li><li>Contribute periodically every month (DCA strategy)</li></ol>`,foot:'Use our free calculator to see how much your investment could grow.'},
+    {cat:'Financial Freedom',bg:'#FBEAF0',ico:'🏆',t:'7 min',titulo:'What is financial freedom and how much money do you need to achieve it?',desc:'We calculate your exact number and explain how to reach it based on your current situation.',html:`<h2>Real definition</h2><p>Financial freedom is the state where your passive income covers all your expenses. Working becomes a choice, not an obligation.</p><h2>The 4% rule: calculate your number</h2><p>Multiply your annual expenses by 25. That is the wealth you need invested.</p><table><tr><th>Monthly expenses</th><th>Target wealth</th></tr><tr><td>€1,000</td><td>€300,000</td></tr><tr><td>€1,500</td><td>€450,000</td></tr><tr><td>€2,000</td><td>€600,000</td></tr></table><h2>The 7 levels</h2><ol><li>Clarity</li><li>Self-control</li><li>Stability</li><li>Debt freedom</li><li>Security</li><li>Independence</li><li>Abundance</li></ol>`,foot:'Calculate your number, identify which level you are at and take the next step.'},
+    {cat:'Budget',bg:'#EAF3DE',ico:'🏠',t:'6 min',titulo:'The 50/30/20 rule: how to apply it on a low income',desc:'We adapt the most famous personal finance rule to the reality of salaries in Spain.',html:`<h2>What is the 50/30/20 rule?</h2><p>Divide your net income into: 50% needs, 30% wants and 20% savings and investing.</p><h2>Adapted distributions by income</h2><table><tr><th>Net income</th><th>Needs</th><th>Wants</th><th>Savings</th></tr><tr><td>€1,000</td><td>75% (€750)</td><td>15% (€150)</td><td>10% (€100)</td></tr><tr><td>€1,500</td><td>60% (€900)</td><td>25% (€375)</td><td>15% (€225)</td></tr><tr><td>€2,000</td><td>50% (€1,000)</td><td>30% (€600)</td><td>20% (€400)</td></tr></table>`,foot:'Try our free calculator to see how much you can save.'},
+    {cat:'Money Psychology',bg:'#EEEDFE',ico:'🧠',t:'7 min',titulo:'Why we spend more than we want to and how to stop',desc:'The cognitive biases that sabotage your finances and the proven techniques to overcome them.',html:`<h2>The problem is not willpower</h2><p>Spending more than planned is not a lack of discipline — it is the normal response of a brain in an environment designed to trigger spending.</p><h2>Bias 1: plastic money doesn't hurt</h2><p>We spend 12–18% more when paying by card than with cash.</p><h2>Bias 2: hyperbolic discounting</h2><p>We prefer €50 today over €100 in a year. That is why we put off saving.</p><h2>Bias 3: price anchoring</h2><p>A 40% discount is still expensive if the original price was inflated.</p><h2>Techniques that work</h2><ul><li>The 48-hour rule</li><li>Price in hours of work</li><li>Fixed fun budget</li><li>Delete shopping apps from your phone</li></ul>`,foot:'Awareness is the first step. The second is the habit.'},
+    {cat:'Savings',bg:'#E1F5EE',ico:'🏦',t:'5 min',titulo:'Best savings accounts in Spain in 2025',desc:'We compare the best options to earn a return on your money without risking a single euro.',html:`<h2>What is a high-yield savings account?</h2><p>A bank account that pays interest on the deposited balance with immediate liquidity. The most conservative option to earn a return on your savings.</p><h2>Criteria for choosing</h2><ul><li>Real APR without lock-in conditions</li><li>No mandatory links (payroll, cards)</li><li>Deposit Guarantee Fund coverage up to €100,000 per holder</li><li>Immediate liquidity</li></ul>`,foot:"The security of your emergency fund is more important than its return. Prioritise liquidity."},
+    {cat:'Investing',bg:'#FAEEDA',ico:'💼',t:'6 min',titulo:'Pension plan vs ETFs: which is better for your retirement?',desc:'We analyse the pros and cons of the two most popular retirement savings vehicles in Spain.',html:`<h2>The retirement savings dilemma</h2><p>The average public pension covers about 70–80% of your last salary. Private supplementary saving is practically a necessity.</p><h2>Pension plan</h2><p><strong>Advantage:</strong> reduces your income tax base by up to €1,500 per year.<br><strong>Disadvantage:</strong> money is locked until retirement.</p><h2>ETFs for retirement</h2><p><strong>Advantage:</strong> full liquidity and minimal fees.<br><strong>Disadvantage:</strong> no tax deduction on contributions.</p>`,foot:'Always consult a certified tax adviser before making decisions about your retirement.'},
+    {cat:'Debt',bg:'#E6F1FB',ico:'💳',t:'5 min',titulo:'Credit cards: how to use them without falling into the trap',desc:'Credit cards are not bad in themselves. The problem is how we use them.',html:`<h2>The credit card is not your enemy</h2><p>Used correctly it offers: online purchase protection, travel insurance, rewards or cashback, and up to 55 days of free financing.</p><h2>Golden rules</h2><ul><li>Always set up full statement payment, never the minimum</li><li>Treat the balance as already spent from your account</li><li>Activate real-time spending alerts</li><li>Avoid revolving credit cards</li></ul>`,foot:'If you already have credit card debt, prioritise paying it off before any investment.'},
+    {cat:'Budget',bg:'#EAF3DE',ico:'📋',t:'5 min',titulo:'How to create a personal budget from scratch in under an hour',desc:'Step-by-step guide to organising your finances even if you have never kept a budget before.',html:`<h2>Step 1: calculate your net income</h2><p>List all monthly income after tax. If it varies, use the average of the last 6 months.</p><h2>Step 2: list all expenses</h2><p>Fixed (rent, insurance, subscriptions) and variable (food, leisure, clothing). Review the last 3 months of statements.</p><h2>Step 3: calculate the balance</h2><p>Income minus expenses. If negative, act: reduce spending or increase income.</p><h2>Step 4: assign every euro a purpose</h2><p>Apply the 50/30/20 rule. Leftover money must have an assigned destination.</p>`,foot:'A budget is not perfect from the first month. It improves with practice.'},
+    {cat:'Savings',bg:'#E1F5EE',ico:'🧾',t:'4 min',titulo:'The envelope method: the oldest savings technique that still works',desc:'How to control cash spending by category and why this century-old method remains one of the most effective.',html:`<h2>What does it involve?</h2><p>At the start of the month you withdraw the budgeted cash for each variable category and put it in separate envelopes. When an envelope is empty, that spending is done for the month.</p><h2>Why it works</h2><p>Because cash hurts more to spend than digital money. Watching an envelope empty creates spending awareness that cards do not allow.</p>`,foot:'Combine the envelope method with the 50/30/20 rule for a complete system.'},
+    {cat:'Financial Freedom',bg:'#FBEAF0',ico:'⏰',t:'6 min',titulo:'FIRE: what the early retirement movement is and whether it is realistic in Spain',desc:'The FIRE movement promises retirement at 40. Is it possible in Spain on average salaries?',html:`<h2>What is the FIRE movement?</h2><p>FIRE (Financial Independence, Retire Early): accumulate enough wealth to live off returns without working, generally before 50.</p><h2>Variants</h2><p><strong>Fat FIRE:</strong> no spending restrictions. Requires €1.5M+.<br><strong>Lean FIRE:</strong> frugal lifestyle, less wealth needed.<br><strong>Barista FIRE:</strong> partial independence, part-time work.</p><h2>Is it realistic in Spain?</h2><p>On average Spanish salaries (€1,800–2,500 net), strict FIRE before 50 is very difficult. But Barista FIRE is achievable with a high savings rate over 15–20 years.</p>`,foot:'FIRE principles apply to any financial goal, even if you do not want to retire at 40.'},
+    {cat:'Investing',bg:'#FAEEDA',ico:'🏘️',t:'7 min',titulo:'Investing in property in Spain: advantages, risks and alternatives',desc:'Is property still the best investment in Spain? We analyse the real return on bricks and mortar.',html:`<h2>Real rental yield</h2><p>Average gross yield is around 6–7% per year. After tax, expenses and void periods, net yield falls to 3–4.5%.</p><h2>Advantages</h2><ul><li>Tangible, psychologically reassuring asset</li><li>Partial inflation protection</li><li>Leverage opportunity via mortgage</li></ul><h2>Real risks</h2><ul><li>Low liquidity: selling takes months and costs 8–10%</li><li>Concentration risk</li><li>Active management: tenants, repairs, unpaid rent</li></ul><h2>Alternatives without buying</h2><p><strong>SOCIMIs (Spanish REITs):</strong> listed property portfolios from small amounts.<br><strong>Real estate crowdfunding:</strong> from €500.</p>`,foot:'Always analyse the real numbers before deciding. Property is not always the best option.'},
+    {cat:'Money Psychology',bg:'#EEEDFE',ico:'🎯',t:'5 min',titulo:'How to set financial goals that you actually achieve',desc:'Most financial goals fail not because of lack of money, but because they are poorly defined.',html:`<h2>The SMART method applied to finances</h2><ul><li><strong>Specific:</strong> not "save more" but "have €3,000 saved"</li><li><strong>Measurable:</strong> with a concrete number</li><li><strong>Achievable:</strong> realistic with your income</li><li><strong>Relevant:</strong> connected to what matters in your life</li><li><strong>Time-bound:</strong> with a specific deadline</li></ul><h2>Good vs bad example</h2><p><strong>Bad:</strong> "I want to save for a car."<br><strong>Good:</strong> "I want €8,000 saved by December 2026, saving €333 per month."</p>`,foot:'Set one financial goal this month, apply the SMART method and review it every week.'},
+    {cat:'Savings',bg:'#E1F5EE',ico:'⚡',t:'4 min',titulo:'10 expenses you can cut today without noticing the difference',desc:'A practical list of everyday expenses that most people underestimate and that can add up to hundreds of euros a year.',html:`<h2>The invisible expenses draining your budget</h2><ol><li><strong>Unused subscriptions</strong></li><li><strong>Bottled water</strong> — a tap filter costs €30–80 and lasts years</li><li><strong>Bank fees</strong> — many online banks are free</li><li><strong>Phone insurance</strong> — evaluate if you have ever used it</li><li><strong>Vending machine coffee</strong> — €360–500 a year</li><li><strong>Gym you never visit</strong> — if you go fewer than 8 times a month</li><li><strong>Parking</strong> — explore cheaper alternatives</li><li><strong>Branded cleaning products</strong> — own brands are just as good</li><li><strong>Energy</strong> — compare electricity tariffs</li><li><strong>Auto-renewing insurance</strong> — prices always go up</li></ol>`,foot:'Pick three from this list and act today. Not tomorrow.'},
+    {cat:'Savings',bg:'#E1F5EE',ico:'🛒',t:'5 min',titulo:'How to save on groceries without eating worse',desc:'Strategies to cut your supermarket bill by 20–35% without sacrificing healthy eating.',html:`<h2>Key strategies</h2><ol><li><strong>Plan your meals before shopping</strong> — saves 15–25%</li><li><strong>Own-brand basics</strong> — same quality, lower price</li><li><strong>Never shop hungry</strong> — increases spending by 15–20%</li><li><strong>Check near-expiry sections</strong> — 30–50% discount</li><li><strong>Compare price per kilo</strong>, not per pack</li><li><strong>Reduce shopping frequency</strong> — fewer visits, fewer impulse buys</li></ol>`,foot:'Grocery savings are immediate. You can notice them on your very next shop.'},
+    {cat:'Budget',bg:'#EAF3DE',ico:'🧾',t:'5 min',titulo:'What is zero-based budgeting and how to apply it',desc:'The most rigorous budgeting method: you assign every euro of income to a specific category until nothing is left unassigned.',html:`<h2>What is zero-based budgeting?</h2><p>Every month you start from zero and assign every euro to a category. The formula: <strong>Income − Assigned expenses = 0</strong>. It does not mean spending everything — every euro has a destination, including savings.</p><h2>How to apply it</h2><ol><li>Write down your net income for the month</li><li>List all spending categories</li><li>Assign an amount to each category</li><li>Include savings as a category with a fixed amount</li><li>Adjust until you reach zero</li></ol>`,foot:'Zero-based budgeting is not for everyone, but it is the most effective method for those who want total control.'},
+    {cat:'Investing',bg:'#FAEEDA',ico:'📊',t:'6 min',titulo:'Diversification: what it is and why it is the most important rule in investing',desc:'Understanding diversification is the first step to investing intelligently and reducing risk.',html:`<h2>The most important principle</h2><p>Do not put all your eggs in one basket. Diversification spreads money across different assets so that one performing badly does not ruin the whole portfolio.</p><h2>Types of diversification</h2><ul><li><strong>By asset class:</strong> stocks, bonds, property, cash</li><li><strong>By geography:</strong> different countries and regions</li><li><strong>By sector:</strong> technology, healthcare, consumer, energy</li><li><strong>By time (DCA):</strong> investing periodically</li></ul>`,foot:'One diversified global ETF is a better starting point than ten poorly chosen assets.'},
+    {cat:'Debt',bg:'#E6F1FB',ico:'🏠',t:'7 min',titulo:'Fixed vs variable mortgage in Spain: which to choose in 2025',desc:'We analyse the differences, risks and advantages of each type of mortgage.',html:`<h2>Fixed-rate mortgage</h2><p>Monthly payment never changes. <strong>Advantage:</strong> total certainty. <strong>Disadvantage:</strong> initial rate usually higher than variable.</p><h2>Variable-rate mortgage</h2><p>Revised according to Euribor. <strong>Advantage:</strong> if Euribor falls, your payment falls. <strong>Disadvantage:</strong> uncertainty if Euribor rises.</p><h2>Mixed mortgage</h2><p>Fixed for the first 3–10 years, then variable. Combines initial certainty with the possibility of benefiting from rate cuts.</p>`,foot:'Your mortgage is probably the biggest financial decision of your life. Take the time you need.'},
+    {cat:'Money Psychology',bg:'#EEEDFE',ico:'💬',t:'5 min',titulo:'How to talk about money as a couple without it ending in an argument',desc:'Money is the leading cause of conflict in relationships. These strategies help align financial goals.',html:`<h2>Financial management models for couples</h2><ul><li><strong>Fully joint account:</strong> maximum transparency, requires a lot of trust</li><li><strong>Separate accounts with shared expenses:</strong> more autonomy</li><li><strong>Mixed system:</strong> joint account for household, individual accounts for personal spending</li></ul><h2>Rules for a productive conversation</h2><ol><li>Choose a calm moment, no stress</li><li>Talk about shared goals, not past mistakes</li><li>Use concrete figures, not assumptions</li><li>Agree on monthly reviews</li></ol>`,foot:'Couples who talk about money regularly have fewer financial conflicts.'},
+    {cat:'Investing',bg:'#FAEEDA',ico:'🤖',t:'5 min',titulo:'What are robo-advisors and are they worth using in Spain?',desc:'Automated investment managers promise diversified portfolios with low fees.',html:`<h2>What is a robo-advisor?</h2><p>An automated investment platform that builds and manages an ETF portfolio according to your risk profile.</p><h2>Main options in Spain</h2><p><strong>Indexa Capital:</strong> most well-known, Vanguard portfolios with 0.4–0.7% fees.<br><strong>MyInvestor:</strong> index funds from €150.<br><strong>Finizens:</strong> decreasing fees as wealth grows.</p><h2>Who are they ideal for?</h2><p>People who want to invest intelligently without spending time learning about financial markets.</p>`,foot:'A robo-advisor is better than not investing at all.'},
+    {cat:'Savings',bg:'#E1F5EE',ico:'✈️',t:'5 min',titulo:'How to save for a trip without damaging your finances',desc:'A strategy to fund your dream trip with saved money, no debt and no financial stress.',html:`<h2>Step by step</h2><ol><li><strong>Calculate the real cost</strong> including flights, accommodation, food, activities, insurance and 15% contingency</li><li><strong>Set a date</strong> and calculate the monthly savings needed</li><li><strong>Open a dedicated account</strong> for the trip named after the destination</li><li><strong>Book in advance</strong> — flights are 20–40% cheaper 3–6 months ahead</li></ol><h2>What you should not do</h2><p>Financing a trip on a credit card at 24% APR can cost you 20–30% more than the original price.</p>`,foot:'The best trip is one you can pay for without debt and without guilt.'},
+    {cat:'Financial Freedom',bg:'#FBEAF0',ico:'📉',t:'6 min',titulo:'How to reduce your taxes legally in Spain',desc:'Legal tax strategies available to any taxpayer to pay less on their income tax return.',html:`<h2>1. Pension plan</h2><p>Reduces your income tax base by up to €1,500 per year. With a 30% marginal rate, every €1,000 contributed saves €300 in tax.</p><h2>2. Primary residence deduction</h2><p>If you bought before 1/1/2013, you can apply a 15% deduction on up to €9,040 per year.</p><h2>3. Regional deductions</h2><p>Each region has additional deductions: childcare, school books, rent, donations. Review them before filing.</p><h2>4. Loss offsetting</h2><p>Investment losses can offset gains in the same year or in the following 4 years.</p>`,foot:'Legal tax optimisation is one of the most efficient ways to improve your financial situation.'},
+    {cat:'Money Psychology',bg:'#EEEDFE',ico:'🔄',t:'5 min',titulo:'Compound interest: why starting today is worth twice as much as starting tomorrow',desc:'Einstein called it the eighth wonder of the world. Understanding compound interest changes your relationship with saving.',html:`<h2>What is compound interest?</h2><p>The interest earned is reinvested and in turn generates more interest. Over time, growth becomes exponential.</p><h2>The example that explains everything</h2><p><strong>Ana</strong> invests €200/month for 10 years from age 25. <strong>Carlos</strong> invests €200/month for 30 years from age 35. At 7% per year, at age 65 Ana has ~€430,000 and Carlos ~€227,000. Ana contributed three times less.</p><h2>The rule of 72</h2><p>Divide 72 by the annual return to find how many years it takes to double your money: at 6% → 12 years, at 8% → 9 years.</p>`,foot:'The best time to start was ten years ago. The second best time is today.'}
+  ]
+};
+
+// ============================================================
+// PÁGINAS LEGALES
+// ============================================================
+const PAGES = {
+  es:{
+    sobre:{titulo:'Sobre DineroInteligente.es',html:`<p>DineroInteligente.es nació de una convicción simple: la educación financiera de calidad debería ser accesible para todo el mundo.</p><div class="author-card"><div class="author-av">DI</div><div><strong style="display:block;font-size:1rem;margin-bottom:4px">El equipo de DineroInteligente.es</strong><p style="font-size:.9rem;color:#555">Escribimos desde la experiencia práctica, contrastamos la información con fuentes oficiales (Banco de España, CNMV, AEAT) y actualizamos el contenido regularmente.</p></div></div><h2>Nuestros principios</h2><ul><li><strong>Honestidad ante todo:</strong> no publicamos información que no podamos contrastar</li><li><strong>Sin conflicto de interés:</strong> no cobramos comisiones por recomendar productos</li><li><strong>Lenguaje claro:</strong> explicamos conceptos complejos con palabras sencillas</li><li><strong>Enfoque en España</strong></li></ul><div class="aviso">El contenido de DineroInteligente.es es educativo e informativo. No constituye asesoramiento financiero, fiscal ni de inversión.</div>`},
+    contacto:{titulo:'Contacto',html:`<p>¿Tienes una pregunta, sugerencia o quieres reportar un error? Te responderemos en 48–72 horas.</p><div class="contact-form"><div class="cf-field"><label>Nombre</label><input type="text" placeholder="Tu nombre"></div><div class="cf-field"><label>Correo electrónico</label><input type="email" placeholder="tu@email.com"></div><div class="cf-field"><label>Asunto</label><select><option>Consulta general</option><option>Error en un artículo</option><option>Sugerencia</option><option>Colaboración</option></select></div><div class="cf-field"><label>Mensaje</label><textarea placeholder="Escribe tu mensaje..."></textarea></div><button class="btn" onclick="alert('¡Gracias! Te responderemos en 48–72 horas.')">Enviar mensaje</button></div>`},
+    privacidad:{titulo:'Política de Privacidad',html:`<div class="meta">Última actualización: enero de 2025</div><div class="aviso">⚠️ Sustituye los campos [CORCHETES] por tus datos reales antes de publicar.</div><h2>1. Responsable del tratamiento</h2><ul><li><strong>Nombre:</strong> [TU NOMBRE COMPLETO]</li><li><strong>NIF:</strong> [TU NIF]</li><li><strong>Dirección:</strong> [TU DIRECCIÓN O APARTADO DE CORREOS]</li><li><strong>Email:</strong> [TU EMAIL]</li></ul><h2>2. Datos que recogemos</h2><ul><li><strong>Analítica anónima</strong> (si aceptas cookies de analítica): Google Analytics</li><li><strong>Formulario de contacto:</strong> nombre y email</li><li><strong>Cookies publicitarias</strong> (si aceptas): Google AdSense</li></ul><h2>3. Tus derechos</h2><p>Tienes derecho a acceder, rectificar, suprimir y oponerte al tratamiento. Escribe a [TU EMAIL]. Puedes reclamar ante la AEPD (aepd.es).</p>`},
+    cookies:{titulo:'Política de Cookies',html:`<div class="meta">Última actualización: enero de 2025</div><h2>¿Qué son las cookies?</h2><p>Pequeños archivos de texto que se almacenan en tu dispositivo al visitar el sitio.</p><h2>Tipos que usamos</h2><ul><li><strong>Esenciales:</strong> necesarias para el funcionamiento básico</li><li><strong>Analítica:</strong> Google Analytics (anónimas, con tu consentimiento)</li><li><strong>Publicitarias:</strong> Google AdSense (con tu consentimiento)</li></ul><h2>Cómo gestionarlas</h2><p>Puedes cambiar tus preferencias en cualquier momento desde el panel de configuración de cookies. También puedes desactivarlas desde la configuración de tu navegador.</p>`},
+    aviso:{titulo:'Aviso Legal',html:`<div class="meta">Última actualización: enero de 2025</div><div class="aviso">⚠️ Sustituye los campos [CORCHETES] por tus datos reales antes de publicar.</div><h2>1. Identificación del titular</h2><ul><li><strong>Nombre:</strong> [TU NOMBRE COMPLETO]</li><li><strong>NIF:</strong> [TU NIF]</li><li><strong>Domicilio:</strong> [TU DIRECCIÓN O APARTADO DE CORREOS]</li><li><strong>Email:</strong> [TU EMAIL]</li></ul><h2>2. Objeto</h2><p>DineroInteligente.es es un sitio web de contenido informativo y educativo sobre finanzas personales.</p><h2>3. Propiedad intelectual</h2><p>Todos los contenidos son propiedad de [TU NOMBRE] y están protegidos por la legislación española de propiedad intelectual.</p><h2>4. Exención de responsabilidad</h2><p>El contenido tiene finalidad <strong>exclusivamente informativa y educativa</strong>. No constituye asesoramiento financiero, fiscal, legal ni de inversión. Consulta siempre con un profesional certificado (asesor financiero o fiscal, gestor o abogado) antes de tomar decisiones económicas relevantes.</p><h2>5. Publicidad</h2><p>Este sitio puede mostrar publicidad a través de Google AdSense. La presencia de publicidad no implica recomendación de los productos anunciados.</p><h2>6. Legislación aplicable</h2><p>Este aviso se rige por la legislación española. Cualquier controversia se somete a los juzgados de [TU CIUDAD].</p>`}
+  },
+  en:{
+    sobre:{titulo:'About DineroInteligente.es',html:`<p>DineroInteligente.es was born from a simple conviction: quality financial education should be accessible to everyone.</p><div class="author-card"><div class="author-av">DI</div><div><strong style="display:block;font-size:1rem;margin-bottom:4px">The DineroInteligente.es team</strong><p style="font-size:.9rem;color:#555">We write from practical experience, cross-check information with official sources (Bank of Spain, CNMV, AEAT) and update content regularly.</p></div></div><h2>Our principles</h2><ul><li><strong>Honesty first:</strong> we do not publish information we cannot verify</li><li><strong>No conflict of interest:</strong> we do not earn commissions for recommending products</li><li><strong>Plain language:</strong> we explain complex concepts in simple words</li><li><strong>Spain-focused</strong></li></ul><div class="aviso">The content on DineroInteligente.es is educational and informational. It does not constitute financial, tax or investment advice.</div>`},
+    contacto:{titulo:'Contact',html:`<p>Have a question, suggestion or want to report an error? We will reply within 48–72 hours.</p><div class="contact-form"><div class="cf-field"><label>Name</label><input type="text" placeholder="Your name"></div><div class="cf-field"><label>Email</label><input type="email" placeholder="you@email.com"></div><div class="cf-field"><label>Subject</label><select><option>General enquiry</option><option>Article error</option><option>Suggestion</option><option>Collaboration</option></select></div><div class="cf-field"><label>Message</label><textarea placeholder="Write your message..."></textarea></div><button class="btn" onclick="alert('Thank you! We will reply within 48–72 hours.')">Send message</button></div>`},
+    privacidad:{titulo:'Privacy Policy',html:`<div class="meta">Last updated: January 2025</div><div class="aviso">⚠️ Replace [BRACKETED] fields with your real details before publishing.</div><h2>1. Data controller</h2><ul><li><strong>Name:</strong> [YOUR FULL NAME]</li><li><strong>ID:</strong> [YOUR ID/NIF]</li><li><strong>Address:</strong> [YOUR ADDRESS OR PO BOX]</li><li><strong>Email:</strong> [YOUR EMAIL]</li></ul><h2>2. Data we collect</h2><ul><li><strong>Anonymous analytics</strong> (if you accept analytics cookies): Google Analytics</li><li><strong>Contact form:</strong> name and email</li><li><strong>Advertising cookies</strong> (if you accept): Google AdSense</li></ul><h2>3. Your rights</h2><p>You have the right to access, rectify, erase and object to processing. Write to [YOUR EMAIL]. You can lodge a complaint with the AEPD (aepd.es).</p>`},
+    cookies:{titulo:'Cookie Policy',html:`<div class="meta">Last updated: January 2025</div><h2>What are cookies?</h2><p>Small text files stored on your device when you visit the site.</p><h2>Types we use</h2><ul><li><strong>Essential:</strong> required for basic functionality</li><li><strong>Analytics:</strong> Google Analytics (anonymous, with your consent)</li><li><strong>Advertising:</strong> Google AdSense (with your consent)</li></ul><h2>How to manage them</h2><p>You can change your preferences at any time from the cookie settings panel. You can also disable them via your browser settings.</p>`},
+    aviso:{titulo:'Legal Notice',html:`<div class="meta">Last updated: January 2025</div><div class="aviso">⚠️ Replace [BRACKETED] fields with your real details before publishing.</div><h2>1. Owner identification</h2><ul><li><strong>Name:</strong> [YOUR FULL NAME]</li><li><strong>ID:</strong> [YOUR ID/NIF]</li><li><strong>Address:</strong> [YOUR ADDRESS OR PO BOX]</li><li><strong>Email:</strong> [YOUR EMAIL]</li></ul><h2>2. Purpose</h2><p>DineroInteligente.es is an informational and educational website about personal finance.</p><h2>3. Intellectual property</h2><p>All content is the property of [YOUR NAME] and is protected by Spanish intellectual property law.</p><h2>4. Disclaimer</h2><p>Content is <strong>exclusively informational and educational</strong>. It does not constitute financial, tax, legal or investment advice. Always consult a certified professional (financial or tax adviser, manager or lawyer) before making significant financial decisions.</p><h2>5. Advertising</h2><p>This site may display advertising through Google AdSense. The presence of advertising does not imply endorsement of advertised products.</p><h2>6. Applicable law</h2><p>This notice is governed by Spanish law. Any dispute shall be submitted to the courts of [YOUR CITY].</p>`}
+  }
+};
+
+// ============================================================
+// SECCIONES GLOBALES PARA BÚSQUEDA
+// ============================================================
+const SECS_ES=[
+  {tipo:'sección',ico:'💡',titulo:'Consejos de ahorro',desc:'Hábitos y trucos para ahorrar más',anchor:'#ahorro'},
+  {tipo:'sección',ico:'🧮',titulo:'Calculadora de ahorro',desc:'Calcula cuánto crece tu dinero',anchor:'#calculadora'},
+  {tipo:'sección',ico:'📊',titulo:'Regla del 50/30/20',desc:'Cómo distribuir tu presupuesto',anchor:'#presupuesto'},
+  {tipo:'página',ico:'👤',titulo:'Sobre nosotros',desc:'Quiénes somos',anchor:'sobre'},
+  {tipo:'página',ico:'📬',titulo:'Contacto',desc:'Envíanos un mensaje',anchor:'contacto'},
+  {tipo:'página',ico:'🔒',titulo:'Política de Privacidad',anchor:'privacidad',desc:''},
+  {tipo:'página',ico:'🍪',titulo:'Política de Cookies',anchor:'cookies',desc:''},
+  {tipo:'página',ico:'⚖️',titulo:'Aviso Legal',anchor:'aviso',desc:''}
+];
+const SECS_EN=[
+  {tipo:'section',ico:'💡',titulo:'Savings tips',desc:'Habits and tricks to save more',anchor:'#ahorro'},
+  {tipo:'section',ico:'🧮',titulo:'Savings calculator',desc:'See how your money grows',anchor:'#calculadora'},
+  {tipo:'section',ico:'📊',titulo:'50/30/20 rule',desc:'How to split your budget',anchor:'#presupuesto'},
+  {tipo:'page',ico:'👤',titulo:'About us',desc:'Who we are',anchor:'sobre'},
+  {tipo:'page',ico:'📬',titulo:'Contact',desc:'Send us a message',anchor:'contacto'},
+  {tipo:'page',ico:'🔒',titulo:'Privacy Policy',anchor:'privacidad',desc:''},
+  {tipo:'page',ico:'🍪',titulo:'Cookie Policy',anchor:'cookies',desc:''},
+  {tipo:'page',ico:'⚖️',titulo:'Legal Notice',anchor:'aviso',desc:''}
+];
+
+// ============================================================
+// RENDER UI
+// ============================================================
+function renderUI(){
+  const t=T[lang], arts=ARTS[lang];
+
+  // Nav search placeholder
+  document.getElementById('nav-search').placeholder=t.searchPlaceholder;
+  document.getElementById('nav-search').value='';
+  ocultarPanel();
+
+  // Lang button
+  document.getElementById('lang-toggle').textContent=t.langBtn;
+  document.getElementById('nav-sobre').textContent=t.navSobre;
+
+  // Nav links
+  const cats=lang==='es'?['Ahorro','Deudas','Inversión','Presupuesto','Libertad financiera']:['Savings','Debt','Investing','Budget','Financial Freedom'];
+  const catKeys=lang==='es'?['Ahorro','Deudas','Inversión','Presupuesto','Libertad financiera']:['Savings','Debt','Investing','Budget','Financial Freedom'];
+  document.getElementById('nav-links').innerHTML=
+    t.navLinks.map((l,i)=>`<a onclick="${i<5?`filtrarCat('${catKeys[i]}');document.getElementById('blog').scrollIntoView({behavior:'smooth'})`:`document.getElementById('${i===5?'calculadora':'blog'}').scrollIntoView({behavior:'smooth'})`}">${l}</a>`).join('');
+
+  // Hero
+  document.getElementById('hero-tag').textContent=t.heroTag;
+  document.getElementById('hero-h1').innerHTML=t.heroH1.replace('\n','<br>');
+  document.getElementById('hero-sub').textContent=t.heroSub;
+  document.getElementById('hero-btn1').textContent=t.heroBtn1;
+  document.getElementById('hero-btn2').textContent=t.heroBtn2;
+  document.getElementById('hero-pills').innerHTML=t.heroPills.map(p=>`<span class="pill">${p}</span>`).join('');
+
+  // Categorías
+  document.getElementById('cat-h2').textContent=t.catH2;
+  document.getElementById('cat-sub').textContent=t.catSub;
+  document.getElementById('cat-grid').innerHTML=t.cats.map(c=>`
+    <div class="cat-card" onclick="filtrarCat('${c.cat}');document.getElementById('blog').scrollIntoView({behavior:'smooth'})">
+      <div class="ico">${c.ico}</div><strong>${c.name}</strong><span>${c.sub}</span>
+    </div>`).join('');
+
+  // Tips
+  document.getElementById('tip-tag').textContent=t.tipTag;
+  document.getElementById('tip-h2').textContent=t.tipH2;
+  document.getElementById('tip-sub').textContent=t.tipSub;
+  const tips=t.tips;
+  const half=Math.ceil(tips.length/2);
+  const mkTip=(tip,i)=>`<div style="display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--borde);border-radius:8px;background:#fff;margin-bottom:10px">
+    <div style="min-width:34px;height:34px;border-radius:50%;background:var(--vc);color:var(--vo);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0">${i+1}</div>
+    <div><strong>${tip.t}</strong><p style="color:var(--txt2);font-size:.9rem;margin-top:3px">${tip.p}</p></div></div>`;
+  document.getElementById('tips-grid').innerHTML=
+    `<div>${tips.slice(0,half).map((tip,i)=>mkTip(tip,i)).join('')}</div>
+     <div>${tips.slice(half).map((tip,i)=>mkTip(tip,i+half)).join('')}</div>`;
+
+  // Blog
+  document.getElementById('blog-tag').textContent=t.blogTag;
+  document.getElementById('blog-h2').textContent=t.blogH2;
+  document.getElementById('blog-sub').textContent=t.blogSub;
+  document.getElementById('buscador').placeholder=t.blogSearch;
+  document.getElementById('buscador').value='';
+
+  // Calculadora
+  document.getElementById('calc-tag').textContent=t.calcTag;
+  document.getElementById('calc-h2').textContent=t.calcH2;
+  document.getElementById('calc-sub').textContent=t.calcSub;
+  document.getElementById('calc-l1').textContent=t.calcL1;
+  document.getElementById('calc-l2').textContent=t.calcL2;
+  document.getElementById('calc-l3').textContent=t.calcL3;
+  document.getElementById('r-t-lbl').textContent=t.calcR[0];
+  document.getElementById('r-a-lbl').textContent=t.calcR[1];
+  document.getElementById('r-g-lbl').textContent=t.calcR[2];
+  document.getElementById('r-x-lbl').textContent=t.calcR[3];
+  document.getElementById('calc-disclaimer').textContent=t.calcDisclaimer;
+
+  // Presupuesto
+  document.getElementById('pres-tag').textContent=t.presTag;
+  document.getElementById('pres-h2').textContent=t.presH2;
+  document.getElementById('pres-sub').textContent=t.presSub;
+  document.getElementById('pres-b1').textContent=t.presB[0];
+  document.getElementById('pres-b2').textContent=t.presB[1];
+  document.getElementById('pres-b3').textContent=t.presB[2];
+  document.getElementById('pres-grid').innerHTML=t.presCards.map(c=>`
+    <div class="card"><strong style="color:${c.c}">${c.t}</strong><p style="color:var(--txt2);font-size:.9rem;margin-top:8px">${c.p}</p></div>`).join('');
+
+  // FAQ
+  document.getElementById('faq-tag').textContent=t.faqTag;
+  document.getElementById('faq-h2').textContent=t.faqH2;
+  document.getElementById('faq-list').innerHTML=t.faqs.map(f=>`
+    <div class="faq-item"><div class="faq-q" onclick="tFaq(this)"><span>${f.q}</span><span>+</span></div>
+    <div class="faq-a">${f.a}</div></div>`).join('');
+
+  // CTA
+  document.getElementById('cta-tag').textContent=t.ctaTag;
+  document.getElementById('cta-h2').textContent=t.ctaH2;
+  document.getElementById('cta-sub').textContent=t.ctaSub;
+  document.getElementById('cta-btn').textContent=t.ctaBtn;
+
+  // Footer
+  const pagIds=lang==='es'?['sobre','contacto','calculadora','blog']:['sobre','contacto','calculadora','blog'];
+  const pagActions=['abrirPag(\'sobre\')','abrirPag(\'contacto\')','document.getElementById(\'calculadora\').scrollIntoView({behavior:\'smooth\'})','document.getElementById(\'blog\').scrollIntoView({behavior:\'smooth\'})'];
+  const legalIds=['privacidad','cookies','aviso'];
+  document.getElementById('foot-grid').innerHTML=`
+    <div class="foot-col"><strong>💰 DineroInteligente.es</strong><p>${t.footDesc}</p></div>
+    <div class="foot-col"><strong>${t.footCats}</strong>${t.cats.map(c=>`<a onclick="filtrarCat('${c.cat}');document.getElementById('blog').scrollIntoView({behavior:'smooth'})">${c.name}</a>`).join('')}</div>
+    <div class="foot-col"><strong>${t.footSite}</strong>${t.footLinks.map((l,i)=>`<a onclick="${pagActions[i]}">${l}</a>`).join('')}</div>
+    <div class="foot-col"><strong>${t.footLegal}</strong>${t.footLegalLinks.map((l,i)=>`<a onclick="abrirPag('${legalIds[i]}')">${l}</a>`).join('')}</div>`;
+  document.getElementById('foot-copy').textContent=t.footCopy;
+  document.getElementById('foot-legal').innerHTML=t.footLegalLinks.map((l,i)=>`<a onclick="abrirPag('${legalIds[i]}')">${l}</a>`).join('');
+  document.getElementById('pag-back').textContent=t.pagBack;
+
+  // Cookies banner
+  document.getElementById('ck-title').textContent=t.ckTitle;
+  document.getElementById('ck-text').textContent=t.ckText;
+  document.getElementById('ck-reject').textContent=t.ckReject;
+  document.getElementById('ck-config').textContent=t.ckConfig;
+  document.getElementById('ck-accept').textContent=t.ckAccept;
+  document.getElementById('cc-title').textContent=t.ccTitle;
+  document.getElementById('cc-sub').textContent=t.ccSub;
+  document.getElementById('cc-ess').textContent=t.ccEss;
+  document.getElementById('cc-ess-sub').textContent=t.ccEssSub;
+  document.getElementById('cc-always').textContent=t.ccAlways;
+  document.getElementById('cc-ana').textContent=t.ccAna;
+  document.getElementById('cc-ana-sub').textContent=t.ccAnaSub;
+  document.getElementById('cc-ads').textContent=t.ccAds;
+  document.getElementById('cc-ads-sub').textContent=t.ccAdsSub;
+  document.getElementById('cc-cancel').textContent=t.ccCancel;
+  document.getElementById('cc-save').textContent=t.ccSave;
+
+  renderBlog('all');
+  calcular();
+}
+
+function toggleLang(){
+  lang=lang==='es'?'en':'es';
+  localStorage.setItem('lang',lang);
+  document.documentElement.lang=lang;
+  renderUI();
+}
+
+// ============================================================
+// BLOG
+// ============================================================
+function renderBlog(cat){
+  const arts=ARTS[lang];
+  const t=T[lang];
+  document.getElementById('buscador').value='';
+  const lista=(!cat||cat==='all'||cat===t.filterAll)?arts:arts.filter(a=>a.cat===cat);
+  const cats=lang==='es'
+    ?['Todos','Ahorro','Deudas','Inversión','Presupuesto','Libertad financiera','Psicología del dinero']
+    :['All','Savings','Debt','Investing','Budget','Financial Freedom','Money Psychology'];
+  document.getElementById('filtros').innerHTML=cats.map((c,i)=>`
+    <button class="btn ${i===0?'':'btn-out'}" style="padding:6px 14px;font-size:.82rem" id="fb-${i}" onclick="filtrarCat('${c}')">${c}</button>`).join('');
+  document.getElementById('blog-grid').innerHTML=lista.map(a=>`
+    <div class="bc" onclick="abrirArt(${arts.indexOf(a)})">
+      <div class="bc-thumb" style="background:${a.bg}">${a.ico}</div>
+      <div class="bc-body">
+        <div class="bc-cat">${a.cat}</div>
+        <h3>${a.titulo}</h3>
+        <p>${a.desc}</p>
+        <span class="leer">${t.readMore} (${a.t}) →</span>
+      </div></div>`).join('');
+}
+
+function filtrarCat(cat){
+  const t=T[lang];
+  const arts=ARTS[lang];
+  document.getElementById('buscador').value='';
+  const isAll=cat===t.filterAll||cat==='all'||cat==='All'||cat==='Todos';
+  const lista=isAll?arts:arts.filter(a=>a.cat===cat);
+  document.querySelectorAll('#filtros button').forEach(b=>{
+    const active=b.textContent.trim()===cat||(isAll&&(b.textContent.trim()===t.filterAll));
+    b.style.background=active?'var(--v)':'transparent';
+    b.style.color=active?'#fff':'var(--v)';
+    b.style.border=active?'none':'2px solid var(--v)';
+  });
+  document.getElementById('blog-grid').innerHTML=lista.map(a=>`
+    <div class="bc" onclick="abrirArt(${arts.indexOf(a)})">
+      <div class="bc-thumb" style="background:${a.bg}">${a.ico}</div>
+      <div class="bc-body">
+        <div class="bc-cat">${a.cat}</div>
+        <h3>${a.titulo}</h3>
+        <p>${a.desc}</p>
+        <span class="leer">${T[lang].readMore} (${a.t}) →</span>
+      </div></div>`).join('');
+}
+
+function buscar(){
+  const q=document.getElementById('buscador').value.toLowerCase().trim();
+  const arts=ARTS[lang];
+  const t=T[lang];
+  const g=document.getElementById('blog-grid');
+  if(!q){renderBlog('all');return;}
+  const lista=arts.filter(a=>a.titulo.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q)||a.cat.toLowerCase().includes(q)||a.html.toLowerCase().includes(q));
+  if(!lista.length){g.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--txt2)"><div style="font-size:2rem;margin-bottom:12px">🔍</div><p>${t.searchEmpty} "<strong>${q}</strong>".</p></div>`;return;}
+  g.innerHTML=lista.map(a=>`<div class="bc" onclick="abrirArt(${arts.indexOf(a)})"><div class="bc-thumb" style="background:${a.bg}">${a.ico}</div><div class="bc-body"><div class="bc-cat">${a.cat}</div><h3>${a.titulo}</h3><p>${a.desc}</p><span class="leer">${t.readMore} →</span></div></div>`).join('');
+}
+
+// ============================================================
+// ARTÍCULO MODAL
+// ============================================================
+function abrirArt(i){
+  const a=ARTS[lang][i];
+  document.getElementById('mcon').innerHTML=`
+    <div class="tag m-cat">${a.cat}</div>
+    <h1>${a.titulo}</h1>
+    <div class="m-meta">⏱ ${a.t} · DineroInteligente.es</div>
+    ${a.html}
+    <div class="m-foot">${a.foot}</div>`;
+  const ov=document.getElementById('ov');
+  ov.classList.add('open');ov.scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function cerrarArt(){
+  document.getElementById('ov').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('ov').addEventListener('click',e=>{if(e.target===document.getElementById('ov'))cerrarArt()});
+
+// ============================================================
+// PÁGINAS LEGALES
+// ============================================================
+function abrirPag(id){
+  const p=PAGES[lang][id];
+  document.getElementById('pagcon').innerHTML=`<h1>${p.titulo}</h1>${p.html}`;
+  document.getElementById('pag').classList.add('open');
+  document.getElementById('pag').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function cerrarPag(){
+  document.getElementById('pag').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cerrarArt();cerrarPag();cerrarConfigCookies();}});
+
+// ============================================================
+// BÚSQUEDA GLOBAL
+// ============================================================
+function buscarGlobal(){
+  const q=document.getElementById('nav-search').value.toLowerCase().trim();
+  const panel=document.getElementById('search-panel');
+  const t=T[lang];
+  const arts=ARTS[lang];
+  const secs=lang==='es'?SECS_ES:SECS_EN;
+  if(!q){panel.innerHTML='';mostrarPanel();return;}
+  const aRes=arts.filter(a=>a.titulo.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q)||a.cat.toLowerCase().includes(q)).slice(0,5);
+  const sRes=secs.filter(s=>s.titulo.toLowerCase().includes(q)||s.desc.toLowerCase().includes(q)).slice(0,4);
+  if(!aRes.length&&!sRes.length){panel.innerHTML=`<div style="padding:20px;text-align:center;color:#999;font-size:.88rem">${t.searchEmpty} "<strong style="color:var(--txt)">${q}</strong>"</div>`;mostrarPanel();return;}
+  let html='';
+  if(sRes.length){
+    html+=`<div style="padding:8px 14px 3px;font-size:.7rem;font-weight:700;color:#999;text-transform:uppercase">${t.searchSections}</div>`;
+    html+=sRes.map(s=>`<div onclick="irA('${s.anchor}')" style="display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--gris)'" onmouseout="this.style.background='transparent'"><span style="font-size:1.2rem;min-width:26px;text-align:center">${s.ico}</span><div><strong style="display:block;font-size:.85rem">${s.titulo}</strong><span style="font-size:.76rem;color:#888">${s.desc}</span></div></div>`).join('');
+  }
+  if(aRes.length){
+    html+=`<div style="padding:8px 14px 3px;font-size:.7rem;font-weight:700;color:#999;text-transform:uppercase;border-top:${sRes.length?'1px solid var(--borde)':'none'}">${t.searchArticles}</div>`;
+    html+=aRes.map(a=>`<div onclick="irArt(${arts.indexOf(a)})" style="display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--gris)'" onmouseout="this.style.background='transparent'"><span style="font-size:1.2rem;min-width:26px;text-align:center">${a.ico}</span><div><strong style="display:block;font-size:.85rem">${a.titulo}</strong><span style="font-size:.76rem;color:#888">${a.cat} · ${a.t}</span></div></div>`).join('');
+  }
+  panel.innerHTML=html;
+  mostrarPanel();
+}
+function irA(anchor){
+  ocultarPanel();document.getElementById('nav-search').value='';
+  if(anchor.startsWith('#'))document.querySelector(anchor)?.scrollIntoView({behavior:'smooth'});
+  else abrirPag(anchor);
+}
+function irArt(i){ocultarPanel();document.getElementById('nav-search').value='';abrirArt(i);}
+function mostrarPanel(){const p=document.getElementById('search-panel');if(document.getElementById('nav-search').value.trim())p.style.display='block';}
+function ocultarPanel(){document.getElementById('search-panel').style.display='none';}
+
+// ============================================================
+// CALCULADORA
+// ============================================================
+function calcular(){
+  const m=+document.getElementById('mensual').value;
+  const y=+document.getElementById('yrs').value;
+  const r=+document.getElementById('rnt').value/100;
+  const yl=T[lang].calcYears;
+  document.getElementById('v-m').textContent=m+' €';
+  document.getElementById('v-y').textContent=y+' '+yl;
+  document.getElementById('v-r').textContent=(r*100).toFixed(1)+'%';
+  let tot=0;
+  for(let i=0;i<y*12;i++) tot=(tot+m)*(1+r/12);
+  const ap=m*y*12;
+  const fmt=n=>Math.round(n).toLocaleString('es-ES')+' €';
+  document.getElementById('r-t').textContent=fmt(tot);
+  document.getElementById('r-a').textContent=fmt(ap);
+  document.getElementById('r-g').textContent=fmt(tot-ap);
+  document.getElementById('r-x').textContent=(tot/ap).toFixed(1)+'x';
+}
+
+// ============================================================
+// FAQ
+// ============================================================
+function tFaq(el){
+  const a=el.nextElementSibling,s=el.querySelector('span:last-child');
+  a.classList.toggle('open');
+  s.textContent=a.classList.contains('open')?'−':'+';
+}
+
+// ============================================================
+// COOKIES
+// ============================================================
+function cookiesAceptadas(){return localStorage.getItem('cookie_consent');}
+function aceptarCookies(){
+  localStorage.setItem('cookie_consent','all');
+  localStorage.setItem('cookie_date',new Date().toISOString());
+  ocultarBanner();
+}
+function rechazarCookies(){
+  localStorage.setItem('cookie_consent','essential');
+  localStorage.setItem('cookie_date',new Date().toISOString());
+  ocultarBanner();
+}
+function guardarConfigCookies(){
+  localStorage.setItem('cookie_consent','custom');
+  localStorage.setItem('cookie_date',new Date().toISOString());
+  cerrarConfigCookies();ocultarBanner();
+}
+function ocultarBanner(){document.getElementById('cookie-banner').style.display='none';}
+function abrirConfigCookies(){document.getElementById('cookie-config').style.display='flex';}
+function cerrarConfigCookies(){document.getElementById('cookie-config').style.display='none';}
+function toggleSwitch(id){
+  const sw=document.getElementById('sw-'+id.replace('ck-',''));
+  const on=sw.style.background!=='rgb(29, 158, 117)';
+  sw.style.background=on?'#1D9E75':'#ccc';
+}
+
+// ============================================================
+// INIT
+// ============================================================
+window.addEventListener('DOMContentLoaded',()=>{
+  renderUI();
+  if(!cookiesAceptadas())setTimeout(()=>{document.getElementById('cookie-banner').style.display='block';},800);
+});
+</script>
+</body>
+</html>
